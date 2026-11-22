@@ -1159,3 +1159,10 @@ body.deck-page .slide .console-h{font-size:var(--pj-sm)!important;text-transform
 /* ===== end projector layout ===== */
 .slide .demo svg.dg{max-height:min(44vh,460px)}
 .slide-inner>.co-h{margin-top:14px}
+/* ===== Phones: code and its output / preview stack top-to-bottom =====
+   Applies below 900px wide, and on phones turned sideways (a touch screen no taller than 540px):
+   big phones are 850-950px wide in landscape, so a width test alone kept the panes side by side.
+   Laptops, desktops and tablets keep the side-by-side layout. */
+@media (max-width:900px),(pointer:coarse) and (max-height:540px){
+  .cols,.cols.wl,.cols.wf,.cols.fw,.codeout,.tex-split{grid-template-columns:1fr}
+}
