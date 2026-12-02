@@ -55,7 +55,7 @@
 <section class="slide title-slide" data-title="Synchronization Tools" aria-label="Synchronization Tools" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="8" aria-hidden="true"></span>
 <span class="badge big">6</span>
-<p class="kicker">Chapter 6 · Final syllabus · Lectures 18–20</p>
+<p class="kicker">Chapter 6 · Final syllabus · Lectures 18–19</p>
 <h1>Synchronization Tools</h1>
 <p class="lead">Race conditions, the critical-section problem and its three requirements, interrupt-based and software solutions, Peterson’s solution, test_and_set and compare_and_swap, atomic variables, mutex locks, semaphores and monitors with condition variables.</p>
 <div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All chapters</a></div>
@@ -64,10 +64,13 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">You and your roommate both open the fridge, both see no milk, and both go out to buy milk. Now there are two litres of milk and one very confused fridge.</p><p>Processes sharing data do the same: two of them add one to a counter, and it goes up by only one. The order of their steps matters, and preemption can interleave them at the worst moment.</p><p>This chapter defines what a correct solution must guarantee and builds the tools, from Peterson’s algorithm to semaphores and monitors.</p></div>
 </div></section>
 <section class="slide " data-title="Outline" aria-label="Outline" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 6 · Lectures 18–20</p><h2>Outline</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Background</a></li><li><a href="#s=8">The critical-section problem</a></li><li><a href="#s=11">Peterson’s solution</a></li><li><a href="#s=15">Hardware support for synchronization</a></li><li><a href="#s=18">Mutex locks</a></li><li><a href="#s=19">Semaphores</a></li><li><a href="#s=24">Monitors</a></li></ol>
+<p class="kicker">Chapter 6 · Lectures 18–19</p><h2>Outline</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Background</a></li><li><a href="#s=9">The critical-section problem</a></li><li><a href="#s=12">Peterson’s solution</a></li><li><a href="#s=16">Hardware support for synchronization</a></li><li><a href="#s=19">Mutex locks</a></li><li><a href="#s=20">Semaphores</a></li><li><a href="#s=25">Monitors</a></li></ol>
 </div></section>
 <section class="slide " data-title="Background" aria-label="Background" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Background</p><h2>Background</h2><ul><li>Processes can execute concurrently<ul><li>May be interrupted at any time, partially completing execution</li></ul></li><li>Concurrent access to shared data may result in data inconsistency</li><li>Maintaining data consistency requires mechanisms to ensure the orderly execution of cooperating processes</li></ul>
+</div></section>
+<section class="slide " data-title="Play: Race the Counter" aria-label="Play: Race the Counter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Race the Counter</h2><div data-demo="g-race"></div>
 </div></section>
 <section class="slide " data-title="Race condition" aria-label="Race condition" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Background</p><h2>Race condition</h2><div class="cols "><div><ul><li>Processes P0 and P1 are creating child processes using the <code>fork()</code> system call</li><li>Race condition on kernel variable <code>next_available_pid</code> which represents the next available process identifier (pid)</li><li>Unless there is a mechanism to prevent P0 and P1 from accessing the variable <code>next_available_pid</code> the same pid could be assigned to two different processes!</li></ul></div><div><div class="callout">A <b>race condition</b> is when the outcome depends on the particular order in which the accesses take place. Try it on the next slide.</div></div></div>
@@ -186,7 +189,7 @@ with lock:   counter = 2000000 (expected 2000000)</pre></div><p class="co-note">
     return temp;
 }</pre><ul><li>Executed atomically</li><li>Returns the original value of passed parameter <code>value</code></li><li>Set the variable <code>value</code> the value of the passed parameter <code>new_value</code> but only if <code>*value == expected</code> is true. That is, the swap takes place only under this condition.</li></ul><div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/x86-data.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">8086 data transfer (XCHG)</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/x86-proc.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">8086 processor control (LOCK)</span></a></div>
 </div></section>
-<section class="slide " data-title="Atomic variables" aria-label="Atomic variables" tabindex="-1"><div style="zoom:0.95;" class="slide-inner">
+<section class="slide " data-title="Atomic variables" aria-label="Atomic variables" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Hardware support for synchronization</p><h2>Atomic variables</h2><div class="cols "><div><ul><li>Typically, instructions such as compare-and-swap are used as building blocks for other synchronization tools.</li><li>One tool is an <b>atomic variable</b> that provides atomic (uninterruptible) updates on basic data types such as integers and booleans.</li><li>For example:<ul><li>Let <code>sequence</code> be an atomic variable</li><li>Let <code>increment()</code> be operation on the atomic variable <code>sequence</code></li><li>The command <code>increment(&amp;sequence);</code> ensures <code>sequence</code> is incremented without interruption</li></ul></li></ul></div><div><p>The <code>increment()</code> function can be implemented as follows:</p><pre class="code">void increment(atomic_int *v)
 {
     int temp;
@@ -266,7 +269,7 @@ void *consumer(void *arg)
 
 int main(void)</pre>
 </div></section>
-<section class="slide " data-title="Bounded buffer in C (cont.)" aria-label="Bounded buffer in C (cont.)" tabindex="-1"><div class="slide-inner">
+<section class="slide " data-title="Bounded buffer in C (cont.)" aria-label="Bounded buffer in C (cont.)" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
 <p class="kicker">Code and output</p><h2>Bounded buffer in C (cont.)</h2><pre data-start="37" class="code small-code">{
     pthread_t p, c;
     sem_init(&amp;empty, 0, BUFFER_SIZE);  /* all slots free */
@@ -297,14 +300,11 @@ produced 5
         consumed 4
         consumed 5</pre></div><p class="co-note">One possible order: the producer fills all 3 slots, then must wait on <code>empty</code> until the consumer frees one. The order changes from run to run, but the buffer never overflows.</p>
 </div></section>
-<section class="slide " data-title="Semaphore implementation" aria-label="Semaphore implementation" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Semaphores</p><h2>Semaphore implementation</h2><ul><li>Must guarantee that no two processes can execute the <code>wait()</code> and <code>signal()</code> on the same semaphore at the same time</li><li>Thus, the implementation becomes the critical section problem where the <code>wait</code> and <code>signal</code> code are placed in the critical section</li><li>Could now have <b>busy waiting</b> in critical section implementation<ul><li>But implementation code is short</li><li>Little busy waiting if critical section rarely occupied</li></ul></li><li>Note that applications may spend lots of time in critical sections and therefore this is not a good solution</li></ul>
-</div></section>
-<section class="slide " data-title="Semaphore implementation (cont.)" aria-label="Semaphore implementation (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Semaphores</p><h2>Semaphore implementation (cont.)</h2><h3>Semaphore implementation with no busy waiting</h3><ul><li>With each semaphore there is an associated waiting queue</li><li>Each entry in a waiting queue has two data items:<ul><li>Value (of type integer)</li><li>Pointer to next record in the list</li></ul></li><li>Two operations:<ul><li><b>block</b> – place the process invoking the operation on the appropriate waiting queue</li><li><b>wakeup</b> – remove one of processes in the waiting queue and place it in the ready queue</li></ul></li></ul><pre class="code small-code">typedef struct {
+<section class="slide " data-title="Semaphore implementation" aria-label="Semaphore implementation" tabindex="-1"><div style="zoom:0.91;" class="slide-inner">
+<p class="kicker">Semaphores</p><h2>Semaphore implementation</h2><div class="cols "><div><ul><li>Must guarantee that no two processes can execute the <code>wait()</code> and <code>signal()</code> on the same semaphore at the same time</li><li>Thus, the implementation becomes the critical section problem where the <code>wait</code> and <code>signal</code> code are placed in the critical section</li><li>Could now have <b>busy waiting</b> in critical section implementation<ul><li>But implementation code is short</li><li>Little busy waiting if critical section rarely occupied</li></ul></li><li>Note that applications may spend lots of time in critical sections and therefore this is not a good solution</li></ul></div><div><h3>Semaphore implementation with no busy waiting</h3><ul><li>With each semaphore there is an associated waiting queue</li><li>Each entry in a waiting queue has two data items:<ul><li>Value (of type integer)</li><li>Pointer to next record in the list</li></ul></li><li>Two operations:<ul><li><b>block</b> – place the process invoking the operation on the appropriate waiting queue</li><li><b>wakeup</b> – remove one of processes in the waiting queue and place it in the ready queue</li></ul></li></ul><pre class="code small-code">typedef struct {
     int value;
     struct process *list;
-} semaphore;</pre>
+} semaphore;</pre></div></div>
 </div></section>
 <section class="slide " data-title="Monitors" aria-label="Monitors" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Monitors</p><h2>Monitors</h2><ul><li>A high-level abstraction that provides a convenient and effective mechanism for process synchronization</li><li><i>Abstract data type</i>, internal variables only accessible by code within the procedure</li><li>Only one process may be active within the monitor at a time</li><li>Pseudocode syntax of a monitor:</li></ul><pre class="code small-code">monitor monitor-name
@@ -357,7 +357,7 @@ signal(mutex);</pre><ul><li>Mutual exclusion within a monitor is ensured</li></u
 <p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Free material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf" target="_blank" rel="noopener noreferrer"><small>Free book</small><b>OSTEP: Locks ↗</b><span>test-and-set, compare-and-swap, spin locks and Peterson’s algorithm.</span></a><a class="res" href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf" target="_blank" rel="noopener noreferrer"><small>Free book</small><b>OSTEP: Semaphores ↗</b><span>Semaphores as locks and condition variables, with the producer–consumer problem.</span></a><a class="res" href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf" target="_blank" rel="noopener noreferrer"><small>Free book</small><b>OSTEP: Condition Variables ↗</b><span>wait and signal, the building blocks of monitors.</span></a><a class="res" href="https://en.wikipedia.org/wiki/Peterson%27s_algorithm" target="_blank" rel="noopener noreferrer"><small>Article</small><b>Peterson’s algorithm ↗</b><span>The proof of the three requirements.</span></a><a class="res" href="https://man7.org/linux/man-pages/man7/sem_overview.7.html" target="_blank" rel="noopener noreferrer"><small>Reference</small><b>sem_overview(7) ↗</b><span>POSIX semaphores on Linux.</span></a><a class="res" href="https://en.wikipedia.org/wiki/Compare-and-swap" target="_blank" rel="noopener noreferrer"><small>Article</small><b>Compare-and-swap ↗</b><span>The atomic instruction and lock-free updates.</span></a></div>
 </div></section>
 <section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Summary · End of Chapter 6</p><h2>Summary</h2><ul class="sumlist"><li>Concurrent access to shared data can leave it inconsistent; a race condition is when the result depends on the order of access.</li><li>A critical-section solution needs mutual exclusion, progress and bounded waiting.</li><li>Disabling interrupts fails on multiprocessors; the shared-turn algorithm breaks progress; Peterson’s solution (turn + flag[2]) meets all three.</li><li>Hardware offers atomic test_and_set and compare_and_swap, used to build atomic variables and mutex locks (spinlocks).</li><li>Semaphores (counting or binary) use atomic wait() and signal(); a waiting queue with block and wakeup avoids busy waiting.</li><li>Monitors allow one active process at a time; condition variables provide x.wait() and x.signal(), with x.wait(c) for priority.</li></ul><div class="nextcard"><a class="btn pri" href="ch08-deadlocks.html">Next: Chapter 8 · Deadlocks</a><a class="btn" href="../practice.html#t8">More practice</a><a class="btn" href="../index.html">All chapters</a></div>
+<p class="kicker">Summary · End of Chapter 6</p><h2>Summary</h2><ul class="sumlist"><li>Concurrent access to shared data can leave it inconsistent; a race condition is when the result depends on the order of access.</li><li>A critical-section solution needs mutual exclusion, progress and bounded waiting.</li><li>Disabling interrupts fails on multiprocessors; the shared-turn algorithm breaks progress; Peterson’s solution (turn + flag[2]) meets all three.</li><li>Hardware offers atomic test_and_set and compare_and_swap, used to build atomic variables and mutex locks (spinlocks).</li><li>Semaphores (counting or binary) use atomic wait() and signal(); a waiting queue with block and wakeup avoids busy waiting.</li><li>Monitors allow one active process at a time; condition variables provide x.wait() and x.signal(), with x.wait(c) for priority.</li></ul><div class="nextcard"><a class="btn pri" href="ch07-synchronization-examples.html">Next: Chapter 7 · Synchronization Examples</a><a class="btn" href="../practice.html#t8">More practice</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
 <footer class="deck-foot">
@@ -375,14 +375,17 @@ signal(mutex);</pre><ul><li>Mutual exclusion within a monitor is ensured</li></u
 <script src="../js/demos-mid.js"></script>
 <script src="../js/demos-final.js"></script>
 <script src="../js/demos-anim.js"></script>
+<script src="../js/demos-more.js"></script>
+<script src="../js/games-os.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
-<script>window.OS_TOPIC = {"id": 8, "prev": "ch05-cpu-scheduling.html", "next": "ch08-deadlocks.html", "nextLabel": "Next chapter"};</script>
+<script>window.OS_TOPIC = {"id": 8, "prev": "ch05-cpu-scheduling.html", "next": "ch07-synchronization-examples.html", "nextLabel": "Next chapter"};</script>
 <script>mountPage();</script>
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-309 Operating System"></script>

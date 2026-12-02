@@ -61,6 +61,12 @@ const TOPIC_ART = (() => {
       <rect x="118" y="146" width="164" height="124" rx="16" class="ta-ac"/>
       <circle cx="200" cy="196" r="16" class="ta-paper"/><rect x="194" y="200" width="12" height="36" rx="5" class="ta-paper"/>
       <circle cx="96" cy="250" r="20" class="ta-soft1"/><circle cx="304" cy="250" r="20" class="ta-soft2"/>`,
+    /* 10. Synchronization examples: philosophers around a table with chopsticks */
+    10: `${bg}
+      <circle cx="200" cy="165" r="78" class="ta-card"/><circle cx="200" cy="165" r="24" class="ta-soft2"/>
+      ${[0, 1, 2, 3, 4].map((i) => { const a = i * 2 * Math.PI / 5, c = (i + 0.5) * 2 * Math.PI / 5;
+        const x = 200 + 112 * Math.sin(a), y = 165 - 112 * Math.cos(a), x1 = 200 + 34 * Math.sin(c), y1 = 165 - 34 * Math.cos(c), x2 = 200 + 72 * Math.sin(c), y2 = 165 - 72 * Math.cos(c);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" class="${['ta-ac', 'ta-acc', 'ta-soft1', 'ta-ok', 'ta-acc'][i]}"/><path d="M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}" class="ta-line"/>`; }).join('')}`,
     /* 9. Deadlocks: a circular wait */
     9: `${bg}${head(9)}
       <path d="M136,110 A90,90 0 0 1 270,104" class="ta-line" ${arrow(9)}/><path d="M290,140 A90,90 0 0 1 250,254" class="ta-line" ${arrow(9)}/>

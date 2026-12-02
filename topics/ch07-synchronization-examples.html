@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronization Examples – Chapter 7 | CSE 309 Operating System</title>
+<meta name="description" content="The classic problems — bounded buffer, readers–writers and dining philosophers — solved with semaphores and monitors; synchronization in Windows, Linux, POSIX and Java; transactional memory; and atomic transactions with write-ahead logging, checkpoints, serializability, two-phase locking and timestamps. Interactive slides, diagrams, simulators and a quiz for chapter 7 of the CSE 309 Operating System course.">
+<meta name="keywords" content="bounded buffer problem, readers writers problem, reader writer lock, dining philosophers problem, monitor solution, Windows dispatcher objects, Linux spinlock, atomic_t, POSIX mutex, POSIX semaphore, condition variable, Java synchronized, ReentrantLock, transactional memory, atomic transactions, write-ahead logging, checkpoint, serializability, two-phase locking, timestamp ordering, CSE 309">
+<meta name="author" content="Operating System Notes">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3446A8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0E1A" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ayan-1829.github.io/CSE-309-Operating-System/topics/ch07-synchronization-examples.html">
+<link rel="icon" type="image/svg+xml" href="../img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Operating System (CSE 309)">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Synchronization Examples – Chapter 7 | CSE 309 Operating System">
+<meta property="og:description" content="The classic problems — bounded buffer, readers–writers and dining philosophers — solved with semaphores and monitors; synchronization in Windows, Linux, POSIX and Java; transactional memory; and atomic transactions with write-ahead logging, checkpoints, serializability, two-phase locking and timestamps. Interactive slides, diagrams, simulators and a quiz for chapter 7 of the CSE 309 Operating System course.">
+<meta property="og:url" content="https://ayan-1829.github.io/CSE-309-Operating-System/topics/ch07-synchronization-examples.html">
+<meta property="og:image" content="https://ayan-1829.github.io/CSE-309-Operating-System/img/og/ch07-synchronization-examples.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synchronization Examples – Chapter 7 | CSE 309 Operating System">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Synchronization Examples – Chapter 7 | CSE 309 Operating System">
+<meta name="twitter:description" content="The classic problems — bounded buffer, readers–writers and dining philosophers — solved with semaphores and monitors; synchronization in Windows, Linux, POSIX and Java; transactional memory; and atomic transactions with write-ahead logging, checkpoints, serializability, two-phase locking and timestamps. Interactive slides, diagrams, simulators and a quiz for chapter 7 of the CSE 309 Operating System course.">
+<meta name="twitter:image" content="https://ayan-1829.github.io/CSE-309-Operating-System/img/og/ch07-synchronization-examples.png?v=2">
+<meta name="twitter:image:alt" content="Synchronization Examples – Chapter 7 | CSE 309 Operating System">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Synchronization Examples", "description": "The classic problems — bounded buffer, readers–writers and dining philosophers — solved with semaphores and monitors; synchronization in Windows, Linux, POSIX and Java; transactional memory; and atomic transactions with write-ahead logging, checkpoints, serializability, two-phase locking and timestamps.", "position": 10, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "inLanguage": "en", "isAccessibleForFree": true, "teaches": ["Bounded buffer: mutex = 1, full = 0, empty = n; producer and consumer are symmetric.", "Readers–writers: rw_mutex, mutex and read_count let many readers in at once; the first variation can starve writers, the second can starve readers; reader–writer locks package it.", "Dining philosophers: one semaphore per chopstick can deadlock; fix it with at most four at the table, both-or-none, asymmetric order or resource ordering; the monitor solution cannot deadlock but may starve.", "Windows uses spinlocks and dispatcher objects (signaled / non-signaled); Linux uses atomic_t, spinlocks, semaphores and preempt_count.", "POSIX offers mutex locks, named and unnamed semaphores and condition variables; Java offers synchronized methods, wait/notify, ReentrantLock, Semaphore and Condition.", "Atomic transactions commit or abort; write-ahead logging with undo/redo and checkpoints gives recovery; serializability is kept by two-phase locking or timestamp ordering."], "keywords": "bounded buffer problem, readers writers problem, reader writer lock, dining philosophers problem, monitor solution, Windows dispatcher objects, Linux spinlock, atomic_t, POSIX mutex, POSIX semaphore, condition variable, Java synchronized, ReentrantLock, transactional memory, atomic transactions, write-ahead logging, checkpoint, serializability, two-phase locking, timestamp ordering, CSE 309", "url": "https://ayan-1829.github.io/CSE-309-Operating-System/topics/ch07-synchronization-examples.html", "image": "https://ayan-1829.github.io/CSE-309-Operating-System/img/og/ch07-synchronization-examples.png", "isPartOf": {"@type": "Course", "name": "Operating System", "courseCode": "CSE 309", "url": "https://ayan-1829.github.io/CSE-309-Operating-System/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Operating System", "item": "https://ayan-1829.github.io/CSE-309-Operating-System/"}, {"@type": "ListItem", "position": 2, "name": "Chapter 7: Synchronization Examples", "item": "https://ayan-1829.github.io/CSE-309-Operating-System/topics/ch07-synchronization-examples.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="deck-page">
+<div class="sr-only" id="live" aria-live="polite"></div>
+<header class="deck-bar">
+  <a class="home-link" href="../index.html" aria-label="Home: all chapters"><img src="../img/logo-mark.svg" alt="" width="26" height="26"><span>Home</span></a>
+  <div class="deck-title"><span class="badge">7</span><span>Synchronization Examples</span></div>
+  <div class="deck-actions">
+    <button type="button" class="btn sm" id="btn-menu" aria-expanded="false" aria-controls="slide-menu" aria-label="Slides"><svg class="btn-ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="16.5" width="18" height="3" rx="1"></rect></svg><span>Slides</span></button>
+    <button type="button" class="btn sm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg><span>Dark mode</span></button>
+    <button type="button" class="btn sm" id="btn-fs" aria-pressed="false" aria-label="Full screen"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Full screen</span></button>
+  </div>
+</header>
+<div class="deck-progress"><i id="progress-fill"></i></div>
+<main class="deck" id="deck">
+<section class="slide title-slide" data-title="Synchronization Examples" aria-label="Synchronization Examples" tabindex="-1"><div class="slide-inner">
+<span class="topic-art" data-art="10" aria-hidden="true"></span>
+<span class="badge big">7</span>
+<p class="kicker">Chapter 7 · Final syllabus · Lectures 19–20</p>
+<h1>Synchronization Examples</h1>
+<p class="lead">The classic problems — bounded buffer, readers–writers and dining philosophers — solved with semaphores and monitors; synchronization in Windows, Linux, POSIX and Java; transactional memory; and atomic transactions with write-ahead logging, checkpoints, serializability, two-phase locking and timestamps.</p>
+<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All chapters</a></div>
+</div></section>
+<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Five philosophers sat down to dinner with five chopsticks. Each one politely picked up the chopstick on the left and waited for the one on the right. The restaurant closed years ago; they are still waiting.</p><p>That is a deadlock, and it comes from code that looks perfectly reasonable. The classic problems in this chapter — producers and consumers, readers and writers, hungry philosophers — are the test cases every synchronization tool must pass.</p><p>We solve them with semaphores and monitors, see the locks real kernels and libraries provide, and finish with atomic transactions: work that happens completely or not at all, even across a crash.</p></div>
+</div></section>
+<section class="slide " data-title="Outline" aria-label="Outline" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 7 · Lectures 19–20</p><h2>Outline</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Classic problems of synchronization</a></li><li><a href="#s=7">Readers–writers problem</a></li><li><a href="#s=12">Dining-philosophers problem</a></li><li><a href="#s=19">Synchronization within the kernel</a></li><li><a href="#s=22">POSIX synchronization</a></li><li><a href="#s=25">Java synchronization</a></li><li><a href="#s=27">Alternative approaches</a></li><li><a href="#s=28">Atomic transactions</a></li><li><a href="#s=32">Concurrent transactions</a></li></ol>
+</div></section>
+<section class="slide " data-title="Classical problems of synchronization" aria-label="Classical problems of synchronization" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Classic problems of synchronization</p><h2>Classical problems of synchronization</h2><div class="cols "><div><ul><li>Classical problems used to test newly-proposed synchronization schemes</li><li>The three problems in this chapter:<ul><li>Bounded-buffer problem</li><li>Readers and writers problem</li><li>Dining-philosophers problem</li></ul></li><li>Each one is a model for a large class of real concurrency-control problems</li><li>We solve them with the tools of Chapter 6: semaphores, mutex locks and monitors</li></ul></div><div><div class="tgrid"><div class="tcard"><h4>Bounded buffer</h4>producers and consumers share a buffer of <i>n</i> slots</div><div class="tcard"><h4>Readers–writers</h4>many readers may share data, a writer needs it alone</div><div class="tcard"><h4>Dining philosophers</h4>several processes each need several resources at once</div></div></div></div>
+</div></section>
+<section class="slide " data-title="Bounded-buffer problem" aria-label="Bounded-buffer problem" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Classic problems of synchronization</p><h2>Bounded-buffer problem</h2><div class="cols "><div><ul><li><i>n</i> buffers, each can hold one item</li><li>Semaphore <code>mutex</code> initialized to the value 1</li><li>Semaphore <code>full</code> initialized to the value 0</li><li>Semaphore <code>empty</code> initialized to the value <i>n</i></li><li>What each semaphore does:<ul><li><code>mutex</code> gives mutual exclusion on the buffer</li><li><code>full</code> counts the full buffers</li><li><code>empty</code> counts the empty buffers</li></ul></li></ul></div><div><p>The structure of the producer process:</p><pre class="code small-code">while (true) {
+    ...
+    /* produce an item in next_produced */
+    ...
+    wait(empty);
+    wait(mutex);
+    ...
+    /* add next_produced to the buffer */
+    ...
+    signal(mutex);
+    signal(full);
+}</pre></div></div>
+</div></section>
+<section class="slide " data-title="Bounded-buffer problem (cont.)" aria-label="Bounded-buffer problem (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Classic problems of synchronization</p><h2>Bounded-buffer problem (cont.)</h2><div class="cols "><div><p>The structure of the consumer process:</p><pre class="code small-code">while (true) {
+    wait(full);
+    wait(mutex);
+    ...
+    /* remove an item from buffer to next_consumed */
+    ...
+    signal(mutex);
+    signal(empty);
+    ...
+    /* consume the item in next_consumed */
+    ...
+}</pre></div><div><ul><li>The producer and the consumer are <b>symmetric</b>: the producer produces full buffers for the consumer, the consumer produces empty buffers for the producer.</li><li>Chapter 6 lets you step through this with three slots and run it in C.</li><li><div class="callout warn">Order matters: if the producer called <code>wait(mutex)</code> before <code>wait(empty)</code> on a full buffer, it would sleep holding <code>mutex</code>, and the consumer could never get in to free a slot: a deadlock.</div></li></ul></div></div>
+</div></section>
+<section class="slide " data-title="Readers–writers problem" aria-label="Readers–writers problem" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Readers–writers problem</p><h2>Readers–writers problem</h2><div class="cols "><div><ul><li>A data set is shared among a number of concurrent processes<ul><li><b>Readers</b> – only read the data set; they do not perform any updates</li><li><b>Writers</b> – can both read and write</li></ul></li><li>Problem – allow multiple readers to read at the same time<ul><li>Only one single writer can access the shared data at the same time</li></ul></li><li>Several variations of how readers and writers are considered – all involve some form of priorities</li></ul></div><div><p>Shared data:</p><ul><li>Data set</li><li>Semaphore <code>rw_mutex</code> initialized to 1</li><li>Semaphore <code>mutex</code> initialized to 1</li><li>Integer <code>read_count</code> initialized to 0</li></ul><div class="callout"><code>rw_mutex</code> is shared by readers and writers. <code>mutex</code> only protects <code>read_count</code>, the number of readers inside.</div></div></div>
+</div></section>
+<section class="slide " data-title="Readers–writers problem (cont.)" aria-label="Readers–writers problem (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Readers–writers problem</p><h2>Readers–writers problem (cont.)</h2><div class="cols "><div><p>The structure of a writer process:</p><pre class="code small-code">while (true) {
+    wait(rw_mutex);
+    ...
+    /* writing is performed */
+    ...
+    signal(rw_mutex);
+}</pre></div><div><p>The structure of a reader process:</p><pre class="code small-code">while (true) {
+    wait(mutex);
+    read_count++;
+    if (read_count == 1)  /* first reader */
+        wait(rw_mutex);
+    signal(mutex);
+    ...
+    /* reading is performed */
+    ...
+    wait(mutex);
+    read_count--;
+    if (read_count == 0)  /* last reader */
+        signal(rw_mutex);
+    signal(mutex);
+}</pre></div></div>
+</div></section>
+<section class="slide " data-title="Step through readers and writers" aria-label="Step through readers and writers" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Step through readers and writers</h2><div data-demo="rw-step"></div>
+</div></section>
+<section class="slide " data-title="Readers–writers problem variations" aria-label="Readers–writers problem variations" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Readers–writers problem</p><h2>Readers–writers problem variations</h2><ul><li>The solution on the previous slides can result in a situation where a writer process never writes. It is referred to as the <b>“first reader–writer” problem</b>.<ul><li>No reader is kept waiting unless a writer has already obtained permission to use the shared object</li><li>Writers may <b>starve</b></li></ul></li><li>The <b>“second reader–writer” problem</b> is a variation of the first: once a writer is ready to write, no “newly arrived reader” is allowed to read.<ul><li>Readers may starve</li></ul></li><li>Both the first and second may result in starvation, leading to even more variations</li><li>Problem is solved on some systems by the kernel providing <b>reader–writer locks</b><ul><li>A lock is acquired in <i>read</i> mode or in <i>write</i> mode</li><li>Most useful when there are more readers than writers</li></ul></li></ul>
+</div></section>
+<section class="slide " data-title="A reader–writer lock in C" aria-label="A reader–writer lock in C" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code and output</p><h2>A reader–writer lock in C</h2><div class="co-h"><span>rw.c — POSIX reader–writer lock</span></div><pre class="code small-code">#include &lt;pthread.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+
+pthread_rwlock_t rw = PTHREAD_RWLOCK_INITIALIZER;   /* reader-writer lock */
+pthread_mutex_t out = PTHREAD_MUTEX_INITIALIZER;    /* keeps printed lines whole */
+int data = 0, inside = 0;                           /* shared data, readers inside */
+
+void say(const char *who, const char *what)
+{
+    pthread_mutex_lock(&amp;out);
+    printf(&quot;%-9s %-15s data = %d  readers inside = %d\n&quot;, who, what, data, inside);
+    pthread_mutex_unlock(&amp;out);
+}</pre>
+</div></section>
+<section class="slide " data-title="A reader–writer lock in C (cont.)" aria-label="A reader–writer lock in C (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code and output</p><h2>A reader–writer lock in C (cont.)</h2><pre data-start="16" class="code small-code">void *reader(void *name)
+{
+    pthread_rwlock_rdlock(&amp;rw);          /* many readers at once */
+    __sync_fetch_and_add(&amp;inside, 1);
+    say(name, &quot;reads&quot;);
+    usleep(200000);                      /* reading takes 0.2 s */
+    __sync_fetch_and_sub(&amp;inside, 1);
+    pthread_rwlock_unlock(&amp;rw);
+    return NULL;
+}
+
+void *writer(void *name)
+{
+    say(name, &quot;wants to write&quot;);</pre>
+</div></section>
+<section class="slide " data-title="A reader–writer lock in C (cont.)" aria-label="A reader–writer lock in C (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code and output</p><h2>A reader–writer lock in C (cont.)</h2><pre data-start="30" class="code small-code">    pthread_rwlock_wrlock(&amp;rw);          /* waits until no one is inside */
+    data++;
+    say(name, &quot;writes&quot;);
+    usleep(200000);
+    pthread_rwlock_unlock(&amp;rw);
+    return NULL;
+}
+
+int main(void)
+{
+    pthread_t r1, r2, r3, w;
+    pthread_create(&amp;r1, NULL, reader, &quot;reader 1&quot;);
+    pthread_create(&amp;r2, NULL, reader, &quot;reader 2&quot;);
+    usleep(50000);                       /* the writer comes while they read */
+    pthread_create(&amp;w, NULL, writer, &quot;writer&quot;);</pre>
+</div></section>
+<section class="slide " data-title="A reader–writer lock in C (cont.)" aria-label="A reader–writer lock in C (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code and output</p><h2>A reader–writer lock in C (cont.)</h2><pre data-start="45" class="code small-code">    usleep(250000);                      /* a third reader comes while it writes */
+    pthread_create(&amp;r3, NULL, reader, &quot;reader 3&quot;);
+    pthread_join(r1, NULL); pthread_join(r2, NULL);
+    pthread_join(w, NULL);  pthread_join(r3, NULL);
+    return 0;
+}</pre><div class="co-h"><span>Output</span></div><div class="console runnable" data-cmd="gcc rw.c -o rw -pthread &amp;&amp; ./rw" data-out="reader 1  reads           data = 0  readers inside = 1
+reader 2  reads           data = 0  readers inside = 2
+writer    wants to write  data = 0  readers inside = 2
+writer    writes          data = 1  readers inside = 0
+reader 3  reads           data = 1  readers inside = 1"><div class="console-h"><span>Terminal · sample run on Linux</span><button type="button" class="run-btn">▶ Run</button></div><pre class="console-body">$ gcc rw.c -o rw -pthread &amp;&amp; ./rw
+reader 1  reads           data = 0  readers inside = 1
+reader 2  reads           data = 0  readers inside = 2
+writer    wants to write  data = 0  readers inside = 2
+writer    writes          data = 1  readers inside = 0
+reader 3  reads           data = 1  readers inside = 1</pre></div><p class="co-note">Readers 1 and 2 are inside together. The writer must wait until both have left (readers inside = 0). Reader 3 arrives while the writer writes, so it waits and then reads the new value.</p>
+</div></section>
+<section class="slide " data-title="Play: Dining Philosophers" aria-label="Play: Dining Philosophers" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Dining Philosophers</h2><div data-demo="g-dining"></div>
+</div></section>
+<section class="slide " data-title="Dining-philosophers problem" aria-label="Dining-philosophers problem" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Dining-philosophers problem</p><h2>Dining-philosophers problem</h2><ul><li><i>N</i> philosophers sit at a round table with a bowl of rice in the middle</li><li>They spend their lives alternating thinking and eating</li><li>They do not interact with their neighbors</li><li>Occasionally try to pick up 2 chopsticks (one at a time) to eat from bowl<ul><li>Need both to eat, then release both when done</li></ul></li><li>In the case of 5 philosophers, the shared data<ul><li>Bowl of rice (data set)</li><li>Semaphore <code>chopstick[5]</code> initialized to 1</li></ul></li></ul>
+</div></section>
+<section class="slide " data-title="Dining-philosophers problem (cont.)" aria-label="Dining-philosophers problem (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Dining-philosophers problem</p><h2>Dining-philosophers problem (cont.)</h2><figure class="fig" data-fig="dining"><figcaption>Five philosophers, five chopsticks.</figcaption></figure>
+</div></section>
+<section class="slide " data-title="Dining-philosophers problem algorithm" aria-label="Dining-philosophers problem algorithm" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Dining-philosophers problem</p><h2>Dining-philosophers problem algorithm</h2><div class="cols "><div><p>Semaphore solution. The structure of philosopher <i>i</i>:</p><pre class="code small-code">while (true) {
+    wait(chopstick[i]);
+    wait(chopstick[(i + 1) % 5]);
+
+    /* eat for awhile */
+
+    signal(chopstick[i]);
+    signal(chopstick[(i + 1) % 5]);
+
+    /* think for awhile */
+}</pre></div><div><ul><li>No two neighbors eat at the same time: each chopstick is a semaphore with value 1.</li><li><b>What is the problem with this algorithm?</b></li><li><div class="callout warn">If all five become hungry at the same time and each grabs the left chopstick, every <code>chopstick</code> becomes 0. Each philosopher then waits forever for the right one: a <b>deadlock</b>. You saw it in the game.</div></li></ul></div></div>
+</div></section>
+<section class="slide " data-title="Remedies for the deadlock" aria-label="Remedies for the deadlock" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Dining-philosophers problem</p><h2>Remedies for the deadlock</h2><p>Possible remedies to the deadlock problem:</p><div class="tgrid"><div class="tcard"><h4>At most four</h4>Allow at most 4 philosophers to be sitting simultaneously at the table. Then at least one of them can get both chopsticks.</div><div class="tcard"><h4>Both or none</h4>Allow a philosopher to pick up the chopsticks only if both are available (picking must be done in a critical section).</div><div class="tcard"><h4>Asymmetric</h4>An odd-numbered philosopher picks up first the left chopstick and then the right chopstick. An even-numbered philosopher picks up first the right chopstick and then the left chopstick.</div></div><div class="callout">A deadlock-free solution does not by itself rule out <b>starvation</b>: a philosopher could still be unlucky forever.</div>
+</div></section>
+<section class="slide " data-title="Monitor solution to dining philosophers" aria-label="Monitor solution to dining philosophers" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Dining-philosophers problem</p><h2>Monitor solution to dining philosophers</h2><div class="cols "><div><pre class="code small-code">monitor DiningPhilosophers
+{
+    enum {THINKING, HUNGRY, EATING} state[5];
+    condition self[5];
+
+    void pickup(int i) {
+        state[i] = HUNGRY;
+        test(i);
+        if (state[i] != EATING) self[i].wait();
+    }
+
+    void putdown(int i) {
+        state[i] = THINKING;
+        // test left and right neighbors
+        test((i + 4) % 5);
+        test((i + 1) % 5);
+    }</pre></div><div><pre class="code small-code">    void test(int i) {
+        if ((state[(i + 4) % 5] != EATING) &amp;&amp;
+            (state[i] == HUNGRY) &amp;&amp;
+            (state[(i + 1) % 5] != EATING)) {
+            state[i] = EATING;
+            self[i].signal();
+        }
+    }
+
+    initialization_code() {
+        for (int i = 0; i &lt; 5; i++)
+            state[i] = THINKING;
+    }
+}</pre></div></div>
+</div></section>
+<section class="slide " data-title="Solution to dining philosophers (cont.)" aria-label="Solution to dining philosophers (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Dining-philosophers problem</p><h2>Solution to dining philosophers (cont.)</h2><div class="cols "><div><ul><li>Each philosopher <i>i</i> invokes the operations <code>pickup()</code> and <code>putdown()</code> in the following sequence:</li><li>No deadlock, but starvation is possible</li><li>A philosopher eats only if <b>both</b> neighbors are not eating, so it never holds one chopstick while waiting for the other.</li></ul></div><div><pre class="code">DiningPhilosophers.pickup(i);
+
+    /** EAT **/
+
+DiningPhilosophers.putdown(i);</pre><div class="callout">This is the “both or none” remedy, written as a monitor.</div></div></div>
+</div></section>
+<section class="slide " data-title="Resource ordering in C" aria-label="Resource ordering in C" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code and output</p><h2>Resource ordering in C</h2><div class="co-h"><span>dining.c — no circular wait</span></div><pre class="code small-code">#include &lt;pthread.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+
+#define N 5
+#define MEALS 3
+pthread_mutex_t chopstick[N];
+int meals[N];
+
+void *philosopher(void *arg)
+{
+    int i = *(int *)arg;
+    int left = i, right = (i + 1) % N;
+    /* resource ordering: always pick up the lower-numbered chopstick first,
+       so a circular wait (and a deadlock) cannot happen */
+    int first  = left &lt; right ? left : right;</pre>
+</div></section>
+<section class="slide " data-title="Resource ordering in C (cont.)" aria-label="Resource ordering in C (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code and output</p><h2>Resource ordering in C (cont.)</h2><pre data-start="17" class="code small-code">    int second = left &lt; right ? right : left;
+    for (int k = 0; k &lt; MEALS; k++) {
+        usleep(1000);                         /* think */
+        pthread_mutex_lock(&amp;chopstick[first]);
+        pthread_mutex_lock(&amp;chopstick[second]);
+        meals[i]++;                           /* eat */
+        usleep(1000);
+        pthread_mutex_unlock(&amp;chopstick[second]);
+        pthread_mutex_unlock(&amp;chopstick[first]);
+    }
+    return NULL;
+}
+
+int main(void)
+{
+    pthread_t t[N];
+    int id[N];</pre>
+</div></section>
+<section class="slide " data-title="Resource ordering in C (cont.)" aria-label="Resource ordering in C (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code and output</p><h2>Resource ordering in C (cont.)</h2><pre data-start="34" class="code small-code">    for (int i = 0; i &lt; N; i++) pthread_mutex_init(&amp;chopstick[i], NULL);
+    for (int i = 0; i &lt; N; i++) { id[i] = i; pthread_create(&amp;t[i], NULL, philosopher, &amp;id[i]); }
+    int total = 0;
+    for (int i = 0; i &lt; N; i++) { pthread_join(t[i], NULL); total += meals[i]; }
+    for (int i = 0; i &lt; N; i++) printf(&quot;philosopher %d ate %d times\n&quot;, i, meals[i]);
+    printf(&quot;%d meals in all, and no deadlock\n&quot;, total);
+    return 0;
+}</pre><div class="co-h"><span>Output</span></div><div class="console runnable" data-cmd="gcc dining.c -o dining -pthread &amp;&amp; ./dining" data-out="philosopher 0 ate 3 times
+philosopher 1 ate 3 times
+philosopher 2 ate 3 times
+philosopher 3 ate 3 times
+philosopher 4 ate 3 times
+15 meals in all, and no deadlock"><div class="console-h"><span>Terminal</span><button type="button" class="run-btn">▶ Run</button></div><pre class="console-body">$ gcc dining.c -o dining -pthread &amp;&amp; ./dining
+philosopher 0 ate 3 times
+philosopher 1 ate 3 times
+philosopher 2 ate 3 times
+philosopher 3 ate 3 times
+philosopher 4 ate 3 times
+15 meals in all, and no deadlock</pre></div><p class="co-note">Every philosopher picks up the lower-numbered chopstick first, so philosopher 4 reaches for chopstick 0 before chopstick 4. A circular wait is impossible, and the program always finishes.</p>
+</div></section>
+<section class="slide " data-title="Kernel synchronization – Windows" aria-label="Kernel synchronization – Windows" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<p class="kicker">Synchronization within the kernel</p><h2>Kernel synchronization – Windows</h2><div class="cols "><div><ul><li>Uses interrupt masks to protect access to global resources on uniprocessor systems</li><li>Uses <b>spinlocks</b> on multiprocessor systems</li><li>Spinlocking-thread will never be preempted</li><li>Also provides <b>dispatcher objects</b> user-land which may act as mutex locks, semaphores, events, and timers<ul><li><b>Events</b>: an event acts much like a condition variable</li><li>Timers notify one or more thread when time expired</li><li>Dispatcher objects either <b>signaled-state</b> (object available) or <b>non-signaled state</b> (thread will block)</li></ul></li></ul></div><div><h3>Mutex dispatcher object</h3><div class="flow"><span>non-signaled</span><i>→</i><span>owner thread releases mutex lock</span><i>→</i><span>signaled</span></div><div class="flow"><span>signaled</span><i>→</i><span>thread acquires mutex lock</span><i>→</i><span>non-signaled</span></div><div class="callout">When a thread blocks on a non-signaled object, it moves to that object’s waiting queue. When the object becomes signaled, one (mutex) or all (event) waiting threads become ready.</div></div></div>
+</div></section>
+<section class="slide " data-title="Linux synchronization" aria-label="Linux synchronization" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Synchronization within the kernel</p><h2>Linux synchronization</h2><div class="cols "><div><ul><li>Linux:<ul><li>Prior to kernel Version 2.6, disables interrupts to implement short critical sections</li><li>Version 2.6 and later, fully preemptive</li></ul></li><li>Linux provides:<ul><li>Semaphores</li><li>Atomic integers</li><li>Spinlocks</li><li>Reader–writer versions of both</li></ul></li><li>On single-cpu system, spinlocks replaced by enabling and disabling kernel preemption</li></ul></div><div><h3>Atomic variables</h3><p><code>atomic_t</code> is the type for atomic integer. Consider the variables:</p><pre class="code">atomic_t counter;
+int value;</pre><div class="scrollx"><table class="doc"><thead><tr><th>Atomic operation</th><th>Effect</th></tr></thead><tbody><tr><td><code>atomic_set(&amp;counter,5);</code></td><td>counter = 5</td></tr><tr><td><code>atomic_add(10,&amp;counter);</code></td><td>counter = counter + 10</td></tr><tr><td><code>atomic_sub(4,&amp;counter);</code></td><td>counter = counter − 4</td></tr><tr><td><code>atomic_inc(&amp;counter);</code></td><td>counter = counter + 1</td></tr><tr><td><code>value = atomic_read(&amp;counter);</code></td><td>value = 12</td></tr></tbody></table></div></div></div>
+</div></section>
+<section class="slide " data-title="Linux: spinlocks and kernel preemption" aria-label="Linux: spinlocks and kernel preemption" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Synchronization within the kernel</p><h2>Linux: spinlocks and kernel preemption</h2><div class="cols "><div><div class="scrollx"><table class="doc"><thead><tr><th>Single processor</th><th>Multiple processors</th></tr></thead><tbody><tr><td>Disable kernel preemption.</td><td>Acquire spin lock.</td></tr><tr><td>Enable kernel preemption.</td><td>Release spin lock.</td></tr></tbody></table></div><ul><li>A task in the kernel holding a lock must not be preempted.</li><li>Each task has a <code>preempt_count</code>: it goes up when a lock is acquired and down when it is released.</li><li>If <code>preempt_count</code> is not 0, it is not safe to preempt the kernel.</li></ul></div><div><ul><li>Spinlocks (and the enabling/disabling of preemption) are used only when the lock is held for a short time.</li><li>When a lock must be held longer, a <b>semaphore</b> or <b>mutex lock</b> is used, so the waiting task sleeps instead of spinning.</li></ul></div></div>
+</div></section>
+<section class="slide " data-title="POSIX synchronization" aria-label="POSIX synchronization" tabindex="-1"><div class="slide-inner">
+<p class="kicker">POSIX synchronization</p><h2>POSIX synchronization</h2><div class="cols "><div><ul><li>POSIX API provides<ul><li>mutex locks</li><li>semaphores</li><li>condition variables</li></ul></li><li>Widely used on UNIX, Linux, and macOS</li></ul><h3>POSIX mutex locks</h3><p>Creating and initializing the lock:</p><pre class="code small-code">#include &lt;pthread.h&gt;
+
+pthread_mutex_t mutex;
+
+/* create and initialize the mutex lock */
+pthread_mutex_init(&amp;mutex, NULL);</pre></div><div><p>Acquiring and releasing the lock:</p><pre class="code small-code">/* acquire the mutex lock */
+pthread_mutex_lock(&amp;mutex);
+
+/* critical section */
+
+/* release the mutex lock */
+pthread_mutex_unlock(&amp;mutex);</pre></div></div>
+</div></section>
+<section class="slide " data-title="POSIX semaphores" aria-label="POSIX semaphores" tabindex="-1"><div style="zoom:0.90;" class="slide-inner">
+<p class="kicker">POSIX synchronization</p><h2>POSIX semaphores</h2><div class="cols "><div><ul><li>POSIX provides two versions – <b>named</b> and <b>unnamed</b>.<ul><li>Named semaphores can be used by unrelated processes, unnamed cannot.</li></ul></li></ul><h3>POSIX named semaphores</h3><p>Creating and initializing the semaphore:</p><pre class="code small-code">#include &lt;semaphore.h&gt;
+sem_t *sem;
+
+/* Create the semaphore and initialize it to 1 */
+sem = sem_open(&quot;SEM&quot;, O_CREAT, 0666, 1);</pre><ul><li>Another process can access the semaphore by referring to its name <code>SEM</code>.</li></ul></div><div><p>Acquiring and releasing the semaphore:</p><pre class="code small-code">/* acquire the semaphore */
+sem_wait(sem);
+
+/* critical section */
+
+/* release the semaphore */
+sem_post(sem);</pre><h3>POSIX unnamed semaphores</h3><pre class="code small-code">#include &lt;semaphore.h&gt;
+sem_t sem;
+
+/* Create the semaphore and initialize it to 1 */
+sem_init(&amp;sem, 0, 1);</pre><ul><li>The second argument 0 means the semaphore is shared only by the threads of this process.</li></ul></div></div>
+</div></section>
+<section class="slide " data-title="POSIX condition variables" aria-label="POSIX condition variables" tabindex="-1"><div class="slide-inner">
+<p class="kicker">POSIX synchronization</p><h2>POSIX condition variables</h2><ul><li>Since POSIX is typically used in C/C++ and these languages do not provide a monitor, POSIX condition variables are associated with a POSIX mutex lock to provide mutual exclusion:</li></ul><pre class="code small-code">pthread_mutex_t mutex;
+pthread_cond_t cond_var;
+
+pthread_mutex_init(&amp;mutex, NULL);
+pthread_cond_init(&amp;cond_var, NULL);</pre><p>Thread waiting for the condition <code>a == b</code> to become true:</p><pre class="code small-code">pthread_mutex_lock(&amp;mutex);
+while (a != b)</pre>
+</div></section>
+<section class="slide " data-title="POSIX condition variables (cont.)" aria-label="POSIX condition variables (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">POSIX synchronization</p><h2>POSIX condition variables (cont.)</h2><pre data-start="3" class="code small-code">    pthread_cond_wait(&amp;cond_var, &amp;mutex);
+
+pthread_mutex_unlock(&amp;mutex);</pre><p>Thread signaling another thread waiting on the condition variable:</p><pre class="code small-code">pthread_mutex_lock(&amp;mutex);
+a = b;
+pthread_cond_signal(&amp;cond_var);
+pthread_mutex_unlock(&amp;mutex);</pre><div class="callout"><code>pthread_cond_wait()</code> releases the mutex while it waits and takes it back before it returns. The <code>while</code> loop re-checks the condition after waking up.</div>
+</div></section>
+<section class="slide " data-title="Java synchronization" aria-label="Java synchronization" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Java synchronization</p><h2>Java synchronization</h2><ul><li>Java provides rich set of synchronization features:<ul><li>Java monitors</li><li>Reentrant locks</li><li>Semaphores</li><li>Condition variables</li></ul></li><li>Every Java object has associated with it a single lock.<ul><li>If a method is declared as <code>synchronized</code>, a calling thread must own the lock for the object.</li><li>If the lock is owned by another thread, the calling thread must wait for the lock until it is released.</li><li>Locks are released when the owning thread exits the <code>synchronized</code> method.</li></ul></li><li>A thread that calls <code>wait()</code> releases the lock and joins the object’s <b>wait set</b>; <code>notify()</code> moves an arbitrary thread from the wait set to the entry set.</li></ul><pre class="code small-code">public class BoundedBuffer&lt;E&gt;</pre>
+</div></section>
+<section class="slide " data-title="Java synchronization (cont.)" aria-label="Java synchronization (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Java synchronization</p><h2>Java synchronization (cont.)</h2><pre data-start="2" class="code small-code">{
+    private static final int BUFFER_SIZE = 5;
+    private int count, in, out;
+    private E[] buffer;
+
+    /* Producers call this method */
+    public synchronized void insert(E item) {
+        while (count == BUFFER_SIZE) {
+            try { wait(); }
+            catch (InterruptedException ie) { }
+        }
+        buffer[in] = item;
+        in = (in + 1) % BUFFER_SIZE;
+        count++;
+        notify();
+    }
+}</pre>
+</div></section>
+<section class="slide " data-title="Java reentrant locks, semaphores and conditions" aria-label="Java reentrant locks, semaphores and conditions" tabindex="-1"><div style="zoom:0.97;" class="slide-inner">
+<p class="kicker">Java synchronization</p><h2>Java reentrant locks, semaphores and conditions</h2><div class="cols "><div><h3>Reentrant locks</h3><ul><li>Similar to mutex locks</li><li>The <code>finally</code> clause ensures the lock will be released in case an exception occurs in the <code>try</code> block.</li></ul><pre class="code small-code">Lock key = new ReentrantLock();
+
+key.lock();
+try {
+    /* critical section */
+}
+finally {
+    key.unlock();
+}</pre></div><div><h3>Semaphores</h3><pre class="code small-code">Semaphore sem = new Semaphore(1);
+try {
+    sem.acquire();
+    /* critical section */
+}
+catch (InterruptedException ie) { }
+finally {
+    sem.release();
+}</pre><h3>Condition variables</h3><ul><li>Condition variables are associated with a <code>ReentrantLock</code>: <code>Condition c = key.newCondition();</code></li><li>A thread waits with <code>c.await()</code> and is woken with <code>c.signal()</code>.</li></ul></div></div>
+</div></section>
+<section class="slide " data-title="Alternative approaches" aria-label="Alternative approaches" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Alternative approaches</p><h2>Alternative approaches</h2><div class="tgrid"><div class="tcard"><h4>Transactional memory</h4>A <b>memory transaction</b> is a sequence of read–write operations to memory that are performed atomically. The programmer writes <code>atomic{S}</code> and the system makes sure S runs as one unit — no locks, so no deadlock.</div><div class="tcard"><h4>OpenMP</h4>OpenMP is a set of compiler directives and API that support parallel programming. The code in <code>#pragma omp critical</code> is treated as a critical section and performed atomically.</div><div class="tcard"><h4>Functional programming languages</h4>Functional languages (Erlang, Scala, Haskell) do not maintain state: once a variable is defined and assigned a value, it is immutable. With no mutable shared data, there are no race conditions.</div></div>
+</div></section>
+<section class="slide " data-title="Atomic transactions: system model" aria-label="Atomic transactions: system model" tabindex="-1"><div style="zoom:0.93;" class="slide-inner">
+<p class="kicker">Atomic transactions</p><h2>Atomic transactions: system model</h2><div class="cols "><div><ul><li>Assures that operations happen as a single logical unit of work, in its entirety, or not at all</li><li>Related to field of database systems</li><li>Challenge is assuring atomicity despite computer system failures</li><li><b>Transaction</b> – collection of instructions or operations that performs single logical function<ul><li>Here we are concerned with changes to stable storage – disk</li><li>Transaction is series of <b>read</b> and <b>write</b> operations</li><li>Terminated by <b>commit</b> (transaction successful) or <b>abort</b> (transaction failed) operation</li><li>Aborted transaction must be <b>rolled back</b> to undo any changes it performed</li></ul></li></ul></div><div><h3>Types of storage media</h3><div class="scrollx"><table class="doc"><thead><tr><th>Storage</th><th>Survives a crash?</th><th>Example</th></tr></thead><tbody><tr><td><b>Volatile</b></td><td>no</td><td>main memory, cache</td></tr><tr><td><b>Nonvolatile</b></td><td>usually</td><td>disk and tape</td></tr><tr><td><b>Stable</b></td><td>never lost (approximated)</td><td>replication or RAID to devices with independent failure modes</td></tr></tbody></table></div><div class="callout">Goal is to assure transaction atomicity where failures cause loss of information on volatile storage.</div></div></div>
+</div></section>
+<section class="slide " data-title="Log-based recovery" aria-label="Log-based recovery" tabindex="-1"><div style="zoom:0.89;" class="slide-inner">
+<p class="kicker">Atomic transactions</p><h2>Log-based recovery</h2><div class="cols "><div><ul><li>Record to stable storage information about all modifications by a transaction</li><li>Most common is <b>write-ahead logging</b></li><li>Log on stable storage, each log record describes single transaction write operation, including<ul><li>Transaction name</li><li>Data item name</li><li>Old value</li><li>New value</li></ul></li><li><code>&lt;T<sub>i</sub> starts&gt;</code> written to log when transaction T<sub>i</sub> starts</li><li><code>&lt;T<sub>i</sub> commits&gt;</code> written when T<sub>i</sub> commits</li><li>Log entry must reach stable storage before operation on data occurs</li></ul></div><div><h3>Log-based recovery algorithm</h3><ul><li>Using the log, system can handle any volatile memory errors</li><li><b>Undo(T<sub>i</sub>)</b> restores value of all data updated by T<sub>i</sub></li><li><b>Redo(T<sub>i</sub>)</b> sets values of all data in transaction T<sub>i</sub> to new values</li><li>Undo(T<sub>i</sub>) and redo(T<sub>i</sub>) must be <b>idempotent</b>: multiple executions must have the same result as one execution</li><li>If system fails, restore state of all updated data via log<ul><li>If log contains <code>&lt;T<sub>i</sub> starts&gt;</code> without <code>&lt;T<sub>i</sub> commits&gt;</code>, <b>undo</b>(T<sub>i</sub>)</li><li>If log contains <code>&lt;T<sub>i</sub> starts&gt;</code> and <code>&lt;T<sub>i</sub> commits&gt;</code>, <b>redo</b>(T<sub>i</sub>)</li></ul></li></ul></div></div>
+</div></section>
+<section class="slide " data-title="Crash and recover" aria-label="Crash and recover" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Crash and recover</h2><div data-demo="log-recover"></div>
+</div></section>
+<section class="slide " data-title="Checkpoints" aria-label="Checkpoints" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<p class="kicker">Atomic transactions</p><h2>Checkpoints</h2><div class="cols "><div><ul><li>Log could become long, and recovery could take long</li><li>Checkpoints shorten log and recovery time.</li><li>Checkpoint scheme:<ul><li>1. Output all log records currently in volatile storage to stable storage</li><li>2. Output all modified data from volatile to stable storage</li><li>3. Output a log record <code>&lt;checkpoint&gt;</code> to the log on stable storage</li></ul></li><li>Now recovery only includes T<sub>i</sub>, such that T<sub>i</sub> started executing before the most recent checkpoint, and all transactions after T<sub>i</sub><ul><li>All other transactions already on stable storage</li></ul></li></ul></div><div><div class="callout">After a crash, the system scans back only to the last <code>&lt;checkpoint&gt;</code>: everything that committed before it is already safe on disk.</div></div></div>
+</div></section>
+<section class="slide " data-title="Concurrent transactions" aria-label="Concurrent transactions" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concurrent transactions</p><h2>Concurrent transactions</h2><ul><li>Must be equivalent to serial execution – <b>serializability</b></li><li>Could perform all transactions in critical section</li><li>Inefficient, too restrictive</li><li><b>Concurrency-control algorithms</b> provide serializability</li></ul><h3>Serializability</h3><ul><li>Consider two data items A and B</li><li>Consider transactions T<sub>0</sub> and T<sub>1</sub></li><li>Execute T<sub>0</sub>, T<sub>1</sub> atomically</li><li>Execution sequence called <b>schedule</b></li><li>Atomically executed transaction order called <b>serial schedule</b></li></ul>
+</div></section>
+<section class="slide " data-title="Concurrent transactions (cont.)" aria-label="Concurrent transactions (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concurrent transactions</p><h2>Concurrent transactions (cont.)</h2><ul><li>For N transactions, there are N! valid serial schedules</li></ul><h3>Schedule 1: T<sub>0</sub> then T<sub>1</sub></h3><div class="scrollx"><table class="doc"><thead><tr><th>T<sub>0</sub></th><th>T<sub>1</sub></th></tr></thead><tbody><tr><td>read(A)</td><td></td></tr><tr><td>write(A)</td><td></td></tr><tr><td>read(B)</td><td></td></tr><tr><td>write(B)</td><td></td></tr><tr><td></td><td>read(A)</td></tr><tr><td></td><td>write(A)</td></tr><tr><td></td><td>read(B)</td></tr><tr><td></td><td>write(B)</td></tr></tbody></table></div>
+</div></section>
+<section class="slide " data-title="Nonserial schedule" aria-label="Nonserial schedule" tabindex="-1"><div style="zoom:0.94;" class="slide-inner">
+<p class="kicker">Concurrent transactions</p><h2>Nonserial schedule</h2><div class="cols "><div><ul><li><b>Nonserial schedule</b> allows overlapped execute</li><li>Resulting execution not necessarily incorrect</li><li>Consider schedule S, operations O<sub>i</sub>, O<sub>j</sub><ul><li><b>Conflict</b> if access same data item, with at least one write</li></ul></li><li>If O<sub>i</sub>, O<sub>j</sub> consecutive and operations of different transactions and O<sub>i</sub> and O<sub>j</sub> don’t conflict</li><li>Then S′ with swapped order O<sub>j</sub> O<sub>i</sub> equivalent to S</li><li>If S can become S′ via swapping nonconflicting operations, S is <b>conflict serializable</b></li></ul></div><div><h3>Schedule 2: concurrent serializable schedule</h3><div class="scrollx"><table class="doc"><thead><tr><th>T<sub>0</sub></th><th>T<sub>1</sub></th></tr></thead><tbody><tr><td>read(A)</td><td></td></tr><tr><td>write(A)</td><td></td></tr><tr><td></td><td>read(A)</td></tr><tr><td></td><td>write(A)</td></tr><tr><td>read(B)</td><td></td></tr><tr><td>write(B)</td><td></td></tr><tr><td></td><td>read(B)</td></tr><tr><td></td><td>write(B)</td></tr></tbody></table></div><div class="callout">T<sub>1</sub>’s work on A does not conflict with T<sub>0</sub>’s work on B, so they can be swapped until the schedule becomes Schedule 1.</div></div></div>
+</div></section>
+<section class="slide " data-title="Is it serializable?" aria-label="Is it serializable?" tabindex="-1"><div style="zoom:0.9;" class="slide-inner">
+<p class="kicker">Interactive</p><h2>Is it serializable?</h2><div data-demo="serial-check"></div>
+</div></section>
+<section class="slide " data-title="Locking protocol" aria-label="Locking protocol" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concurrent transactions</p><h2>Locking protocol</h2><div class="cols "><div><ul><li>Ensure serializability by associating lock with each data item</li><li>Follow locking protocol for access control</li><li>Locks<ul><li><b>Shared</b> – T<sub>i</sub> has shared-mode lock (S) on item Q, T<sub>i</sub> can read Q but not write Q</li><li><b>Exclusive</b> – T<sub>i</sub> has exclusive-mode lock (X) on Q, T<sub>i</sub> can read and write Q</li></ul></li><li>Require every transaction on item Q acquire appropriate lock</li><li>If lock already held, new request may have to wait<ul><li>Similar to readers–writers algorithm</li></ul></li></ul></div><div><h3>Two-phase locking protocol</h3><ul><li>Generally ensures conflict serializability</li><li>Each transaction issues lock and unlock requests in two phases<ul><li><b>Growing</b> – obtaining locks</li><li><b>Shrinking</b> – releasing locks</li></ul></li><li>Does not prevent deadlock</li></ul><div class="flow"><span>growing: lock, lock, lock</span><i>→</i><span>lock point</span><i>→</i><span>shrinking: unlock, unlock</span></div></div></div>
+</div></section>
+<section class="slide " data-title="Timestamp-based protocols" aria-label="Timestamp-based protocols" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concurrent transactions</p><h2>Timestamp-based protocols</h2><ul><li>Select order among transactions in advance – <b>timestamp-ordering</b></li><li>Transaction T<sub>i</sub> associated with timestamp TS(T<sub>i</sub>) before T<sub>i</sub> starts<ul><li>TS(T<sub>i</sub>) &lt; TS(T<sub>j</sub>) if T<sub>i</sub> entered system before T<sub>j</sub></li><li>TS can be generated from system clock or as logical counter incremented at each entry of transaction</li></ul></li><li>Timestamps determine serializability order</li><li>If TS(T<sub>i</sub>) &lt; TS(T<sub>j</sub>), system must ensure produced schedule equivalent to serial schedule where T<sub>i</sub> appears before T<sub>j</sub></li></ul><ul><li>Data item Q gets two timestamps<ul><li><b>W-timestamp(Q)</b> – largest timestamp of any transaction that executed write(Q) successfully</li><li><b>R-timestamp(Q)</b> – largest timestamp of successful read(Q)</li><li>Updated whenever read(Q) or write(Q) executed</li></ul></li></ul>
+</div></section>
+<section class="slide " data-title="Timestamp-based protocols (cont.)" aria-label="Timestamp-based protocols (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concurrent transactions</p><h2>Timestamp-based protocols (cont.)</h2><ul><li>Suppose T<sub>i</sub> executes <b>read(Q)</b><ul><li>If TS(T<sub>i</sub>) &lt; W-timestamp(Q), T<sub>i</sub> needs to read value of Q that was already overwritten: read rejected and T<sub>i</sub> rolled back</li><li>If TS(T<sub>i</sub>) ≥ W-timestamp(Q): read executed, R-timestamp(Q) set to max(R-timestamp(Q), TS(T<sub>i</sub>))</li></ul></li><li>Suppose T<sub>i</sub> executes <b>write(Q)</b><ul><li>If TS(T<sub>i</sub>) &lt; R-timestamp(Q) or TS(T<sub>i</sub>) &lt; W-timestamp(Q): write rejected, T<sub>i</sub> rolled back</li><li>Otherwise, write executed</li></ul></li><li>Any rolled back transaction T<sub>i</sub> is assigned new timestamp and restarted</li><li>Algorithm ensures conflict serializability and freedom from deadlock</li></ul>
+</div></section>
+<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 1 of 4</p><h2>Worked example 1</h2><div class="ex"><div class="qq">With the first readers–writers solution: R1 and R2 are reading, W1 arrives, then R3 arrives. Who gets in, and in what order do they finish?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ol><li>R1 is the first reader: read_count = 1, it does wait(rw_mutex) and takes it (rw_mutex = 0). R2: read_count = 2, no wait on rw_mutex.</li><li>W1 calls wait(rw_mutex) and blocks: the readers hold it.</li><li>R3 arrives: read_count = 3. It is not the first reader, so it does not touch rw_mutex and <b>enters at once</b>, ahead of the waiting writer.</li><li>Only when read_count drops to 0 (the last of R1, R2, R3 leaves) is signal(rw_mutex) called, and W1 finally writes.</li></ol><p>If readers keep arriving, read_count never reaches 0 and W1 starves: this is the “first” readers–writers problem.</p></div></details></div>
+</div></section>
+<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 2 of 4</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Show a sequence of events that deadlocks the semaphore solution of the dining philosophers, and how the asymmetric rule prevents it.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p>Every philosopher i runs <code>wait(chopstick[i])</code> and is then preempted. All five chopsticks are now 0. Each philosopher’s <code>wait(chopstick[(i + 1) % 5])</code> blocks forever: hold and wait plus circular wait.</p><p>With the asymmetric rule, philosophers 0 and 1 (neighbours, one even, one odd) both reach first for chopstick 1. Only one gets it, the other holds nothing while it waits, so the cycle cannot close.</p></div></details></div>
+</div></section>
+<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 3 of 4</p><h2>Worked example 3</h2><div class="ex"><div class="qq">A = 1000, B = 2000, C = 700. T<sub>0</sub> moves 50 from A to B, T<sub>1</sub> takes 100 from C. The log on stable storage ends with <code>&lt;T<sub>1</sub>, C, 700, 600&gt;</code> when the system crashes. What does recovery do, and what are the values?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p>The log holds <code>&lt;T<sub>0</sub> starts&gt;</code>, both T<sub>0</sub> updates and <code>&lt;T<sub>0</sub> commits&gt;</code>: <b>redo(T<sub>0</sub>)</b> sets A = 950, B = 2050.</p><p>It holds <code>&lt;T<sub>1</sub> starts&gt;</code> but no <code>&lt;T<sub>1</sub> commits&gt;</code>: <b>undo(T<sub>1</sub>)</b> restores C = 700.</p><p>Result: A = 950, B = 2050, C = 700. Undo and redo are idempotent, so even a crash during recovery is harmless: recovery simply runs again.</p></div></details></div>
+</div></section>
+<section class="slide " data-title="Worked example 4" aria-label="Worked example 4" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Worked example 4 of 4</p><h2>Worked example 4</h2><div class="ex"><div class="qq">Is the schedule read<sub>0</sub>(A), read<sub>1</sub>(A), write<sub>0</sub>(A), write<sub>1</sub>(A) conflict serializable?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><p>read<sub>1</sub>(A) comes before write<sub>0</sub>(A): a conflict, so T<sub>1</sub> must come before T<sub>0</sub>. write<sub>0</sub>(A) comes before write<sub>1</sub>(A): T<sub>0</sub> before T<sub>1</sub>.</p><p>The precedence graph has the cycle T<sub>0</sub> → T<sub>1</sub> → T<sub>0</sub>, so <b>no</b>: no swaps of nonconflicting operations can turn it into a serial schedule. (It is the classic lost update.)</p></div></details></div>
+</div></section>
+<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. In the bounded-buffer solution, what are the initial values of mutex, full and empty for a buffer of 10 slots?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">mutex = 1, full = 0, empty = 10.</div></details></div><div class="ex"><div class="qq">2. Why can writers starve in the first readers–writers solution?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Only the first reader waits on rw_mutex and only the last one signals it. While new readers keep arriving, read_count never becomes 0, so rw_mutex is never released for the writer.</div></details></div><div class="ex"><div class="qq">3. Name three remedies for the deadlock in the dining-philosophers semaphore solution.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">At most four philosophers at the table; pick up chopsticks only if both are available (inside a critical section); asymmetric order — odd philosophers take left then right, even ones right then left.</div></details></div>
+</div></section>
+<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. What is the difference between POSIX named and unnamed semaphores?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Named semaphores (sem_open) have a name and can be used by unrelated processes; unnamed ones (sem_init) live in memory and are shared by threads of one process (or processes sharing that memory).</div></details></div><div class="ex"><div class="qq">5. In write-ahead logging, what does recovery do with a transaction whose log has &lt;T<sub>i</sub> starts&gt; but no &lt;T<sub>i</sub> commits&gt;? And with both?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Without commit: undo(Ti), restoring the old values. With both: redo(Ti), setting the new values. Both operations are idempotent.</div></details></div><div class="ex"><div class="qq">6. What are the two phases of two-phase locking, and does it prevent deadlock?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Growing (obtain locks, release none) and shrinking (release locks, obtain none). It ensures conflict serializability but does not prevent deadlock.</div></details></div>
+</div></section>
+<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="10"></div><script type="application/json" class="quiz-json">[{"q": "In the bounded-buffer solution, the semaphore empty is initialized to…", "o": ["0", "1", "n, the number of buffers", "−1"], "a": 2, "w": "It counts the empty buffers, all n at the start."}, {"q": "In the first readers–writers solution, which reader does wait(rw_mutex)?", "o": ["every reader", "the first reader", "the last reader", "no reader"], "a": 1, "w": "When read_count becomes 1. The last reader signals it."}, {"q": "The first readers–writers solution may starve…", "o": ["readers", "writers", "both equally", "nobody"], "a": 1, "w": "New readers can keep entering while a writer waits."}, {"q": "Five philosophers each grab their left chopstick at the same time. The result is…", "o": ["starvation only", "a deadlock", "a race condition on the rice", "nothing special"], "a": 1, "w": "Hold and wait with a circular wait."}, {"q": "The monitor solution to the dining philosophers…", "o": ["can deadlock", "cannot deadlock but may starve", "cannot starve", "needs five mutexes"], "a": 1, "w": "A philosopher eats only when both neighbours are not eating."}, {"q": "On a single-CPU Linux system, a spinlock is replaced by…", "o": ["a semaphore", "disabling and enabling kernel preemption", "a condition variable", "busy waiting"], "a": 1, "w": "Spinning makes no sense when the lock holder cannot run."}, {"q": "Write-ahead logging requires that a log record reaches stable storage…", "o": ["after the data is written", "before the data is written", "only at commit", "only at a checkpoint"], "a": 1, "w": "So any change can be undone or redone after a crash."}, {"q": "Two operations conflict when they…", "o": ["belong to the same transaction", "access the same data item and at least one is a write", "are both reads", "run at the same time"], "a": 1, "w": "Nonconflicting operations of different transactions can be swapped."}]</script></div>
+</div></section>
+<section class="slide " data-title="Further learning" aria-label="Further learning" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Resources</p><h2>Further learning</h2><p class="muted">Free material to go deeper. Links open in a new tab.</p><div class="res-grid"><a class="res" href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf" target="_blank" rel="noopener noreferrer"><small>Free book</small><b>OSTEP: Semaphores ↗</b><span>Producer–consumer, reader–writer locks and the dining philosophers with semaphores.</span></a><a class="res" href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf" target="_blank" rel="noopener noreferrer"><small>Free book</small><b>OSTEP: Condition Variables ↗</b><span>pthread_cond_wait and pthread_cond_signal, and why the while loop matters.</span></a><a class="res" href="https://en.wikipedia.org/wiki/Readers%E2%80%93writers_problem" target="_blank" rel="noopener noreferrer"><small>Article</small><b>Readers–writers problem ↗</b><span>The first, second and third readers–writers problems.</span></a><a class="res" href="https://en.wikipedia.org/wiki/Dining_philosophers_problem" target="_blank" rel="noopener noreferrer"><small>Article</small><b>Dining philosophers problem ↗</b><span>Resource hierarchy, arbitrator and Chandy/Misra solutions.</span></a><a class="res" href="https://man7.org/linux/man-pages/man3/pthread_rwlock_rdlock.3p.html" target="_blank" rel="noopener noreferrer"><small>Reference</small><b>pthread_rwlock_rdlock(3p) ↗</b><span>The POSIX reader–writer lock used in rw.c.</span></a><a class="res" href="https://en.wikipedia.org/wiki/Write-ahead_logging" target="_blank" rel="noopener noreferrer"><small>Article</small><b>Write-ahead logging ↗</b><span>How databases and file systems survive crashes.</span></a></div>
+</div></section>
+<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Summary · End of Chapter 7</p><h2>Summary</h2><ul class="sumlist"><li>Bounded buffer: mutex = 1, full = 0, empty = n; producer and consumer are symmetric.</li><li>Readers–writers: rw_mutex, mutex and read_count let many readers in at once; the first variation can starve writers, the second can starve readers; reader–writer locks package it.</li><li>Dining philosophers: one semaphore per chopstick can deadlock; fix it with at most four at the table, both-or-none, asymmetric order or resource ordering; the monitor solution cannot deadlock but may starve.</li><li>Windows uses spinlocks and dispatcher objects (signaled / non-signaled); Linux uses atomic_t, spinlocks, semaphores and preempt_count.</li><li>POSIX offers mutex locks, named and unnamed semaphores and condition variables; Java offers synchronized methods, wait/notify, ReentrantLock, Semaphore and Condition.</li><li>Atomic transactions commit or abort; write-ahead logging with undo/redo and checkpoints gives recovery; serializability is kept by two-phase locking or timestamp ordering.</li></ul><div class="nextcard"><a class="btn pri" href="ch08-deadlocks.html">Next: Chapter 8 · Deadlocks</a><a class="btn" href="../practice.html#t10">More practice</a><a class="btn" href="../index.html">All chapters</a></div>
+</div></section>
+</main>
+<footer class="deck-foot">
+  <button type="button" class="btn" id="prev">Previous</button>
+  <span class="counter" id="counter">1 / 55</span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</footer>
+<aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
+<noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<script src="../js/core.js"></script>
+<script src="../js/diagram.js"></script>
+<script src="../js/clang.js"></script>
+<script src="../js/figs-mid.js"></script>
+<script src="../js/figs-final.js"></script>
+<script src="../js/demos-mid.js"></script>
+<script src="../js/demos-final.js"></script>
+<script src="../js/demos-anim.js"></script>
+<script src="../js/demos-more.js"></script>
+<script src="../js/games-os.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/page.js"></script>
+<script>window.OS_TOPIC = {"id": 10, "prev": "ch06-synchronization-tools.html", "next": "ch08-deadlocks.html", "nextLabel": "Next chapter"};</script>
+<script>mountPage();</script>
+<script src="../js/slides.js"></script>
+<script src="../js/annotate.js"></script>
+<script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
+<script src="../js/analytics.js"
+        data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
+        data-project="CSE-309 Operating System"></script>
+<script src="../js/course-events.js"></script>
+<!-- help --><script src="../js/help-data.js"></script><script src="../js/help.js"></script><script src="../js/feedback.js"></script><script src="../js/progress.js"></script><!-- /help -->
+</body>
+</html>

@@ -2,6 +2,9 @@
 I18N_BN_ADD({
 "Introduction": "ভূমিকা",
 "What an operating system does, how it runs (interrupts, dual mode, timer), its process, memory and storage management, protection, virtualization, distributed systems, computing environments and open-source OSes.": "অপারেটিং সিস্টেম কী করে, এটি কীভাবে চলে (interrupt, dual mode, timer), এর process, মেমরি ও storage management, protection, virtualization, distributed system, computing environment এবং open-source OS।",
+"Your laptop has one CPU, one screen and one disk — and right now forty programs each believe they own all three. Somebody is keeping the peace.": "আপনার laptop-এ একটি CPU, একটি স্ক্রিন আর একটি disk — আর এই মুহূর্তে চল্লিশটি program প্রত্যেকে ভাবে তিনটিই তার। কেউ একজন শান্তি বজায় রাখছে।",
+"That somebody is the operating system: always running, sharing out the hardware, and stepping in when a program misbehaves. Every program you have ever run had to ask it for memory, files, the screen and the CPU itself.": "সেই কেউ হলো operating system: সবসময় চালু, hardware ভাগ করে দেয়, আর কোনো program বেয়াদবি করলে হস্তক্ষেপ করে। আপনি যত program চালিয়েছেন, সবাইকে memory, file, স্ক্রিন আর স্বয়ং CPU-র জন্য এর কাছেই চাইতে হয়েছে।",
+"This chapter maps the course: processes, memory, storage and protection.": "এই chapter পুরো course-এর মানচিত্র আঁকে: process, memory, storage আর protection।",
 "What operating systems do": "অপারেটিং সিস্টেম কী করে",
 "Operating-system operations": "অপারেটিং সিস্টেমের কার্যক্রম",
 "Security and protection": "Security ও protection",
@@ -106,6 +109,7 @@ I18N_BN_ADD({
 "If several jobs ready to run at the same time → <b>CPU scheduling</b>": "একই সময়ে একাধিক job চলার জন্য প্রস্তুত থাকলে → <b>CPU scheduling</b>",
 "If processes don’t fit in memory, <b>swapping</b> moves them in and out to run": "Process মেমরিতে না আঁটলে <b>swapping</b> সেগুলোকে চালানোর জন্য মেমরিতে আনা-নেওয়া করে",
 "<b>Virtual memory</b> allows execution of processes not completely in memory": "<b>Virtual memory</b> পুরোপুরি মেমরিতে না থাকা process-কেও চালাতে দেয়",
+"Game": "গেম",
 "Dual-mode operation allows OS to protect itself and other system components": "Dual-mode operation OS-কে নিজেকে এবং সিস্টেমের অন্যান্য অংশকে রক্ষা করতে দেয়",
 "<b>User mode</b> and <b>kernel mode</b>": "<b>User mode</b> এবং <b>kernel mode</b>",
 "<b>Mode bit</b> provided by hardware": "হার্ডওয়্যার একটি <b>Mode bit</b> দেয়",
@@ -435,8 +439,5 @@ I18N_BN_ADD({
 "being read": "পড়া হচ্ছে",
 "⑤ <b>Reset the page table</b>: entry M now holds the frame number and the valid bit v.": "⑤ <b>Reset the page table</b>: entry M-এ এখন frame নম্বর ও valid bit v আছে।",
 "in memory": "মেমরিতে",
-"⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।",
-"Your laptop has one CPU, one screen and one disk — and right now forty programs each believe they own all three. Somebody is keeping the peace.": "আপনার laptop-এ একটি CPU, একটি স্ক্রিন আর একটি disk — আর এই মুহূর্তে চল্লিশটি program প্রত্যেকে ভাবে তিনটিই তার। কেউ একজন শান্তি বজায় রাখছে।",
-"That somebody is the operating system: always running, sharing out the hardware, and stepping in when a program misbehaves. Every program you have ever run had to ask it for memory, files, the screen and the CPU itself.": "সেই কেউ হলো operating system: সবসময় চালু, hardware ভাগ করে দেয়, আর কোনো program বেয়াদবি করলে হস্তক্ষেপ করে। আপনি যত program চালিয়েছেন, সবাইকে memory, file, স্ক্রিন আর স্বয়ং CPU-র জন্য এর কাছেই চাইতে হয়েছে।",
-"This chapter maps the course: processes, memory, storage and protection.": "এই chapter পুরো course-এর মানচিত্র আঁকে: process, memory, storage আর protection।"
+"⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });

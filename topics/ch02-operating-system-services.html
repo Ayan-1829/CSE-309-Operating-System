@@ -64,7 +64,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Your program wants to read a file. It can’t just walk into the disk, the way a customer can’t walk into the bank vault. It fills in a form and asks the teller.</p><p>That form is a <b>system call</b>, and the teller is the kernel. System calls are the boundary between your code and the hardware, and every OS organises the code behind that counter differently.</p><p>This chapter shows what the OS offers, how a request crosses into the kernel, and how operating systems are structured.</p></div>
 </div></section>
 <section class="slide " data-title="Outline" aria-label="Outline" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 2 · Lectures 4–6</p><h2>Outline</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Operating system services</a></li><li><a href="#s=8">User and operating-system interface</a></li><li><a href="#s=11">System calls</a></li><li><a href="#s=16">Types of system calls</a></li><li><a href="#s=22">System services</a></li><li><a href="#s=26">Why applications are OS specific</a></li><li><a href="#s=27">Design and implementation</a></li><li><a href="#s=29">Operating system structure</a></li><li><a href="#s=38">Building and booting an operating system</a></li><li><a href="#s=42">Operating system debugging</a></li></ol>
+<p class="kicker">Chapter 2 · Lectures 4–6</p><h2>Outline</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Operating system services</a></li><li><a href="#s=8">User and operating-system interface</a></li><li><a href="#s=11">System calls</a></li><li><a href="#s=16">Types of system calls</a></li><li><a href="#s=23">System services</a></li><li><a href="#s=27">Why applications are OS specific</a></li><li><a href="#s=28">Design and implementation</a></li><li><a href="#s=30">Operating system structure</a></li><li><a href="#s=39">Building and booting an operating system</a></li><li><a href="#s=43">Operating system debugging</a></li></ol>
 </div></section>
 <section class="slide " data-title="Operating system services" aria-label="Operating system services" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Operating system services</p><h2>Operating system services</h2><p>Operating systems provide an environment for execution of programs and services to programs and users.</p><p>One set of operating-system services provides functions that are helpful to the user:</p><ul><li><b>User interface</b> – almost all operating systems have a user interface (UI)<ul><li>Varies between command-line (CLI), graphics user interface (GUI), touch-screen, batch</li></ul></li><li><b>Program execution</b> – the system must be able to load a program into memory and to run that program, end execution, either normally or abnormally (indicating error)</li><li><b>I/O operations</b> – a running program may require I/O, which may involve a file or an I/O device</li><li><b>File-system manipulation</b> – the file system is of particular interest. Programs need to read and write files and directories, create and delete them, search them, list file information, permission management.</li></ul>
@@ -75,7 +75,7 @@
 <section class="slide " data-title="Operating system services (cont.)" aria-label="Operating system services (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Operating system services</p><h2>Operating system services (cont.)</h2><p>Another set of OS functions exists for ensuring the efficient operation of the system itself via resource sharing:</p><ul><li><b>Resource allocation</b> – when multiple users or multiple jobs are running concurrently, resources must be allocated to each of them<ul><li>Many types of resources – CPU cycles, main memory, file storage, I/O devices</li></ul></li><li><b>Logging</b> – to keep track of which users use how much and what kinds of computer resources</li><li><b>Protection and security</b> – the owners of information stored in a multiuser or networked computer system may want to control use of that information, concurrent processes should not interfere with each other<ul><li><b>Protection</b> involves ensuring that all access to system resources is controlled</li><li><b>Security</b> of the system from outsiders requires user authentication, extends to defending external I/O devices from invalid access attempts</li></ul></li></ul>
 </div></section>
-<section class="slide " data-title="A view of operating system services" aria-label="A view of operating system services" tabindex="-1"><div class="slide-inner">
+<section class="slide " data-title="A view of operating system services" aria-label="A view of operating system services" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
 <p class="kicker">Operating system services</p><h2>A view of operating system services</h2><figure class="fig" data-fig="os-services"><figcaption>User programs reach the services through the user interfaces and the system calls.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="Command line interpreter" aria-label="Command line interpreter" tabindex="-1"><div class="slide-inner">
@@ -129,7 +129,7 @@ int main(void)
 }</pre><div class="co-h"><span>Output</span></div><div class="console runnable" data-cmd="./copy        # copies notes.txt to copy.txt" data-out="copied 48 bytes"><div class="console-h"><span>Terminal</span><button type="button" class="run-btn">▶ Run</button></div><pre class="console-body">$ ./copy        # copies notes.txt to copy.txt
 copied 48 bytes</pre></div><p class="co-note">Run <code>strace ./copy</code> on Linux to see each call listed with its arguments and return value.</p>
 </div></section>
-<section class="slide " data-title="API – system call – OS relationship" aria-label="API – system call – OS relationship" tabindex="-1"><div class="slide-inner">
+<section class="slide " data-title="API – system call – OS relationship" aria-label="API – system call – OS relationship" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
 <p class="kicker">System calls</p><h2>API – system call – OS relationship</h2><figure class="fig" data-fig="api-syscall"><figcaption>The system-call interface finds the kernel routine through a table indexed by the system-call number i.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="API – system call – OS relationship (cont.)" aria-label="API – system call – OS relationship (cont.)" tabindex="-1"><div class="slide-inner">
@@ -138,7 +138,10 @@ copied 48 bytes</pre></div><p class="co-note">Run <code>strace ./copy</code> on 
 <section class="slide " data-title="The journey of a system call" aria-label="The journey of a system call" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
 <p class="kicker">Animated</p><h2>The journey of a system call</h2><div data-demo="flow" data-anim="syscall"></div>
 </div></section>
-<section class="slide " data-title="Types of system calls" aria-label="Types of system calls" tabindex="-1"><div class="slide-inner">
+<section class="slide " data-title="Play: Syscall Rush" aria-label="Play: Syscall Rush" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Syscall Rush</h2><div data-demo="g-syscall"></div>
+</div></section>
+<section class="slide " data-title="Types of system calls" aria-label="Types of system calls" tabindex="-1"><div style="zoom:0.96;" class="slide-inner">
 <p class="kicker">Types of system calls</p><h2>Types of system calls</h2><div class="cols "><div><h3>Process control</h3><ul><li>create process, terminate process</li><li>end, abort</li><li>load, execute</li><li>get process attributes, set process attributes</li><li>wait for time</li><li>wait event, signal event</li><li>allocate and free memory</li><li>Dump memory if error</li><li><b>Debugger</b> for determining <b>bugs</b>, <b>single step</b> execution</li><li><b>Locks</b> for managing access to shared data between processes</li></ul></div><div><h3>File management</h3><ul><li>create file, delete file</li><li>open, close file</li><li>read, write, reposition</li><li>get and set file attributes</li></ul><h3>Device management</h3><ul><li>request device, release device</li><li>read, write, reposition</li><li>get device attributes, set device attributes</li><li>logically attach or detach devices</li></ul></div></div>
 </div></section>
 <section class="slide " data-title="Types of system calls (cont.)" aria-label="Types of system calls (cont.)" tabindex="-1"><div class="slide-inner">
@@ -205,7 +208,7 @@ Greetings from write</pre></div><p class="co-note">Both lines reach the screen t
 <section class="slide " data-title="Monolithic structure – original UNIX (cont.)" aria-label="Monolithic structure – original UNIX (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Operating system structure</p><h2>Monolithic structure – original UNIX (cont.)</h2><figure class="fig" data-fig="unix-structure"><figcaption>Traditional UNIX system structure: beyond simple but not fully layered.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Linux system structure" aria-label="Linux system structure" tabindex="-1"><div class="slide-inner">
+<section class="slide " data-title="Linux system structure" aria-label="Linux system structure" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
 <p class="kicker">Operating system structure</p><h2>Linux system structure</h2><figure class="fig" data-fig="linux-structure"><figcaption>Monolithic plus modular design.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="Linux system structure (cont.)" aria-label="Linux system structure (cont.)" tabindex="-1"><div class="slide-inner">
@@ -306,7 +309,7 @@ close(3)                               = 0</pre></div>
 </main>
 <footer class="deck-foot">
   <button type="button" class="btn" id="prev">Previous</button>
-  <span class="counter" id="counter">1 / 62</span>
+  <span class="counter" id="counter">1 / 63</span>
   <button type="button" class="btn pri" id="next">Next</button>
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
@@ -319,6 +322,8 @@ close(3)                               = 0</pre></div>
 <script src="../js/demos-mid.js"></script>
 <script src="../js/demos-final.js"></script>
 <script src="../js/demos-anim.js"></script>
+<script src="../js/demos-more.js"></script>
+<script src="../js/games-os.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
@@ -327,6 +332,7 @@ close(3)                               = 0</pre></div>
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-309 Operating System"></script>

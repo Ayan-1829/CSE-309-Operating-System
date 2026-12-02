@@ -5,7 +5,7 @@
   window.COURSE_HELP = fill({
  "en": {
   "name": "CSE 309 · Operating System",
-  "intro": "Nine chapters from OS structure to deadlocks, each with simulators for scheduling, memory, synchronisation and more, worked examples and a quiz.",
+  "intro": "Ten chapters from OS structure to deadlocks, each with a game, simulators for scheduling, memory, synchronisation and more, worked examples and a quiz.",
   "sections": [
    {
     "h": "Inside a topic",
@@ -22,7 +22,8 @@
     "items": [
      "Simulators take your own input: type process burst and arrival times, reference strings or resource tables, then choose the algorithm.",
      "Step-throughs move one event at a time (a system call, a context switch, a page fault): <b>Next ▶</b> or <b>Step</b> goes forward, <b>◀ Back</b> goes back, <b>Run all</b> finishes where offered, <b>Reset</b> starts again. Predict each step before you take it.",
-     "Gantt charts, page frames and the Banker’s safe sequence are drawn as you go — use them to check textbook exercises."
+     "Gantt charts, page frames and the Banker’s safe sequence are drawn as you go — use them to check textbook exercises.",
+     "Each chapter opens a topic with a <b>Play:</b> slide. <b>? How to play</b> explains the rules and <b>⛶ Full screen</b> gives the game the whole screen; the game’s keys work once you click it."
     ]
    },
    {
@@ -37,7 +38,7 @@
  },
  "bn": {
   "name": "CSE 309 · অপারেটিং সিস্টেম",
-  "intro": "OS কাঠামো থেকে ডেডলক পর্যন্ত নয়টি অধ্যায়; প্রতিটিতে শিডিউলিং, মেমরি, সিনক্রোনাইজেশন ইত্যাদির সিমুলেটর, সমাধানসহ উদাহরণ ও কুইজ।",
+  "intro": "OS কাঠামো থেকে ডেডলক পর্যন্ত দশটি অধ্যায়; প্রতিটিতে একটি খেলা, শিডিউলিং, মেমরি, সিনক্রোনাইজেশন ইত্যাদির সিমুলেটর, সমাধানসহ উদাহরণ ও কুইজ।",
   "sections": [
    {
     "h": "একটি টপিকের ভেতরে",
@@ -54,7 +55,8 @@
     "items": [
      "সিমুলেটর আপনার নিজের ইনপুট নেয়: প্রসেসের burst ও arrival time, রেফারেন্স স্ট্রিং বা রিসোর্স টেবিল লিখুন, তারপর অ্যালগরিদম বাছুন।",
      "স্টেপ-থ্রু একবারে একটি ঘটনা এগোয় (সিস্টেম কল, কনটেক্সট সুইচ, পেজ ফল্ট): <b>Next ▶</b> বা <b>Step</b> সামনে যায়, <b>◀ Back</b> পেছনে যায়, যেখানে আছে <b>Run all</b> শেষ করে, <b>Reset</b> আবার শুরু করে। প্রতিটি ধাপের আগে অনুমান করুন।",
-     "Gantt চার্ট, পেজ ফ্রেম ও Banker’s safe sequence চলতে চলতে আঁকা হয় — পাঠ্যবইয়ের অনুশীলন মেলাতে ব্যবহার করুন।"
+     "Gantt চার্ট, পেজ ফ্রেম ও Banker’s safe sequence চলতে চলতে আঁকা হয় — পাঠ্যবইয়ের অনুশীলন মেলাতে ব্যবহার করুন।",
+     "প্রতিটি অধ্যায়ে একটি বিষয় শুরু হয় <b>Play:</b> স্লাইড দিয়ে। <b>? How to play</b> নিয়ম বোঝায়, <b>⛶ Full screen</b> খেলাকে পুরো পর্দা দেয়; খেলায় একবার ক্লিক করলে তার কী-গুলো কাজ করে।"
     ]
    },
    {
