@@ -270,7 +270,7 @@ void *consumer(void *arg)
 
 int main(void)</pre>
 </div></section>
-<section class="slide " data-title="Bounded buffer in C (cont.)" aria-label="Bounded buffer in C (cont.)" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="Bounded buffer in C (cont.)" aria-label="Bounded buffer in C (cont.)" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Code and output</p><h2>Bounded buffer in C (cont.)</h2><pre data-start="37" class="code small-code">{
     pthread_t p, c;
     sem_init(&amp;empty, 0, BUFFER_SIZE);  /* all slots free */
@@ -301,7 +301,7 @@ produced 5
         consumed 4
         consumed 5</pre></div><p class="co-note">One possible order: the producer fills all 3 slots, then must wait on <code>empty</code> until the consumer frees one. The order changes from run to run, but the buffer never overflows.</p>
 </div></section>
-<section class="slide " data-title="Semaphore implementation" aria-label="Semaphore implementation" tabindex="-1"><div style="zoom:0.91;" class="slide-inner">
+<section class="slide " data-title="Semaphore implementation" aria-label="Semaphore implementation" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Semaphores</p><h2>Semaphore implementation</h2><div class="cols "><div><ul><li>Must guarantee that no two processes can execute the <code>wait()</code> and <code>signal()</code> on the same semaphore at the same time</li><li>Thus, the implementation becomes the critical section problem where the <code>wait</code> and <code>signal</code> code are placed in the critical section</li><li>Could now have <b>busy waiting</b> in critical section implementation<ul><li>But implementation code is short</li><li>Little busy waiting if critical section rarely occupied</li></ul></li><li>Note that applications may spend lots of time in critical sections and therefore this is not a good solution</li></ul></div><div><h3>Semaphore implementation with no busy waiting</h3><ul><li>With each semaphore there is an associated waiting queue</li><li>Each entry in a waiting queue has two data items:<ul><li>Value (of type integer)</li><li>Pointer to next record in the list</li></ul></li><li>Two operations:<ul><li><b>block</b> – place the process invoking the operation on the appropriate waiting queue</li><li><b>wakeup</b> – remove one of processes in the waiting queue and place it in the ready queue</li></ul></li></ul><pre class="code small-code">typedef struct {
     int value;
     struct process *list;

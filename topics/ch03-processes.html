@@ -103,7 +103,7 @@
 <section class="slide " data-title="Process scheduling (cont.)" aria-label="Process scheduling (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Process scheduling</p><h2>Process scheduling (cont.)</h2><figure class="fig" data-fig="sched-queues"><figcaption>Representation of process scheduling.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="CPU switch from process to process" aria-label="CPU switch from process to process" tabindex="-1"><div style="zoom:0.89;" class="slide-inner">
+<section class="slide " data-title="CPU switch from process to process" aria-label="CPU switch from process to process" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Process scheduling</p><h2>CPU switch from process to process</h2><p>A <b>context switch</b> occurs when the CPU switches from one process to another.</p><figure class="fig" data-fig="ctx-switch"><figcaption>Diagram showing the CPU switching from process to process.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="Context switch" aria-label="Context switch" tabindex="-1"><div class="slide-inner">
@@ -111,7 +111,7 @@
 
 <div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/registers.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Registers</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/i8086.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Intel 8086 simulator</span></a></div>
 </div></section>
-<section class="slide " data-title="A context switch, animated" aria-label="A context switch, animated" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="A context switch, animated" aria-label="A context switch, animated" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Animated</p><h2>A context switch, animated</h2><div data-demo="flow" data-anim="ctx"></div>
 </div></section>
 <section class="slide " data-title="Operations on processes" aria-label="Operations on processes" tabindex="-1"><div class="slide-inner">
@@ -120,7 +120,7 @@
 <section class="slide " data-title="Process creation" aria-label="Process creation" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Operations on processes</p><h2>Process creation</h2><ul><li><b>Parent</b> process creates <b>children</b> processes, which, in turn create other processes, forming a <b>tree</b> of processes</li><li>Generally, process identified and managed via a <b>process identifier (pid)</b></li><li>Resource sharing options<ul><li>Parent and children share all resources</li><li>Children share subset of parent’s resources</li><li>Parent and child share no resources</li></ul></li><li>Execution options<ul><li>Parent and children execute concurrently</li><li>Parent waits until children terminate</li></ul></li></ul>
 </div></section>
-<section class="slide " data-title="Process creation (cont.)" aria-label="Process creation (cont.)" tabindex="-1"><div style="zoom:0.89;" class="slide-inner">
+<section class="slide " data-title="Process creation (cont.)" aria-label="Process creation (cont.)" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Operations on processes</p><h2>Process creation (cont.)</h2><ul><li>Address space<ul><li>Child duplicate of parent</li><li>Child has a program loaded into it</li></ul></li><li>UNIX examples<ul><li><code>fork()</code> system call creates new process</li><li><code>exec()</code> system call used after a <code>fork()</code> to replace the process’ memory space with a new program</li><li>Parent process calls <code>wait()</code> waiting for the child to terminate</li></ul></li></ul><figure class="fig" data-fig="fork-flow"><figcaption>Process creation using the fork() system call.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="A tree of processes in Linux" aria-label="A tree of processes in Linux" tabindex="-1"><div class="slide-inner">
@@ -198,7 +198,7 @@ parent: child exited with status 7</pre></div><p class="co-note">The child chang
 <section class="slide " data-title="Process termination (cont.)" aria-label="Process termination (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Process termination</p><h2>Process termination (cont.)</h2><ul><li>Some operating systems do not allow a child to exist if its parent has terminated. If a process terminates, then all its children must also be terminated.<ul><li><b>cascading termination</b>. All children, grandchildren, etc., are terminated.</li><li>The termination is initiated by the operating system.</li></ul></li><li>The parent process may wait for termination of a child process by using the <code>wait()</code> system call. The call returns status information and the pid of the terminated process</li></ul><pre class="code">pid = wait(&amp;status);</pre><ul><li>If no parent waiting (did not invoke <code>wait()</code>) process is a <b>zombie</b></li><li>If parent terminated without invoking <code>wait()</code>, process is an <b>orphan</b></li></ul>
 </div></section>
-<section class="slide " data-title="Multiprocess architecture – Chrome browser" aria-label="Multiprocess architecture – Chrome browser" tabindex="-1"><div style="zoom:0.94;" class="slide-inner">
+<section class="slide " data-title="Multiprocess architecture – Chrome browser" aria-label="Multiprocess architecture – Chrome browser" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Process termination</p><h2>Multiprocess architecture – Chrome browser</h2><ul><li>Many web browsers ran as single process (some still do)<ul><li>If one web site causes trouble, entire browser can hang or crash</li></ul></li><li>Google Chrome browser is multiprocess with 3 different types of processes:<ul><li><b>Browser</b> process manages user interface, disk and network I/O</li><li><b>Renderer</b> process renders web pages, deals with HTML, Javascript. A new renderer created for each website opened<ul><li>Runs in <b>sandbox</b> restricting disk and network I/O, minimizing effect of security exploits</li></ul></li><li><b>Plug-in</b> process for each type of plug-in</li></ul></li></ul><figure class="fig" data-fig="chrome"><figcaption>Each tab’s renderer is a separate process.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="Interprocess communication" aria-label="Interprocess communication" tabindex="-1"><div class="slide-inner">
@@ -207,19 +207,19 @@ parent: child exited with status 7</pre></div><p class="co-note">The child chang
 <section class="slide " data-title="Interprocess communication (cont.)" aria-label="Interprocess communication (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interprocess communication</p><h2>Interprocess communication (cont.)</h2><figure class="fig" data-fig="ipc-models"><figcaption>Communications models.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Shared memory, step by step" aria-label="Shared memory, step by step" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="Shared memory, step by step" aria-label="Shared memory, step by step" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Animated</p><h2>Shared memory, step by step</h2><div data-demo="flow" data-anim="ipc-shm"></div>
 </div></section>
-<section class="slide " data-title="Message passing, step by step" aria-label="Message passing, step by step" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="Message passing, step by step" aria-label="Message passing, step by step" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Animated</p><h2>Message passing, step by step</h2><div data-demo="flow" data-anim="ipc-msg"></div>
 </div></section>
-<section class="slide " data-title="Producer–consumer problem" aria-label="Producer–consumer problem" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="Producer–consumer problem" aria-label="Producer–consumer problem" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">IPC in shared-memory systems</p><h2>Producer–consumer problem</h2><div class="cols "><div><ul><li>Paradigm for cooperating processes:<ul><li><b>producer</b> process produces information that is consumed by a <b>consumer</b> process</li></ul></li><li>Two variations:<ul><li><b>unbounded-buffer</b> places no practical limit on the size of the buffer:<ul><li>Producer never waits</li><li>Consumer waits if there is no buffer to consume</li></ul></li><li><b>bounded-buffer</b> assumes that there is a fixed buffer size<ul><li>Producer must wait if all buffers are full</li><li>Consumer waits if there is no buffer to consume</li></ul></li></ul></li></ul></div><div><div data-demo="bounded-buffer"></div></div></div>
 </div></section>
 <section class="slide " data-title="IPC – message passing" aria-label="IPC – message passing" tabindex="-1"><div class="slide-inner">
 <p class="kicker">IPC in message-passing systems</p><h2>IPC – message passing</h2><ul><li>Processes communicate with each other without resorting to shared variables</li><li>IPC facility provides two operations:<ul><li><code>send(message)</code></li><li><code>receive(message)</code></li></ul></li><li>The <i>message</i> size is either fixed or variable</li></ul>
 </div></section>
-<section class="slide " data-title="Message passing (cont.)" aria-label="Message passing (cont.)" tabindex="-1"><div style="zoom:0.93;" class="slide-inner">
+<section class="slide " data-title="Message passing (cont.)" aria-label="Message passing (cont.)" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">IPC in message-passing systems</p><h2>Message passing (cont.)</h2><div class="cols "><div><ul><li>If processes <i>P</i> and <i>Q</i> wish to communicate, they need to:<ul><li>Establish a <b>communication link</b> between them</li><li>Exchange messages via send/receive</li></ul></li><li>Implementation issues:<ul><li>How are links established?</li><li>Can a link be associated with more than two processes?</li><li>How many links can there be between every pair of communicating processes?</li><li>What is the capacity of a link?</li><li>Is the size of a message that the link can accommodate fixed or variable?</li><li>Is a link unidirectional or bi-directional?</li></ul></li></ul></div><div><h3>Implementation of communication link</h3><div class="vs"><div><h4>Physical</h4><ul><li>Shared memory</li><li>Hardware bus</li><li>Network</li></ul></div><div><h4>Logical</h4><ul><li>Direct or indirect</li><li>Synchronous or asynchronous</li><li>Automatic or explicit buffering</li></ul></div></div></div></div>
 </div></section>
 <section class="slide " data-title="Direct and indirect communication" aria-label="Direct and indirect communication" tabindex="-1"><div class="slide-inner">

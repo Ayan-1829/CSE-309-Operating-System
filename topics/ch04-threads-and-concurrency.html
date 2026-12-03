@@ -82,7 +82,7 @@
 <section class="slide " data-title="Multicore programming (cont.)" aria-label="Multicore programming (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Multicore programming</p><h2>Multicore programming (cont.)</h2><figure class="fig" data-fig="conc-par"><figcaption>Concurrent execution on a single-core system and parallelism on a multi-core system.</figcaption></figure><div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/cpu.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">CPU</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/cache-l3.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">L3 cache</span></a></div>
 </div></section>
-<section class="slide " data-title="Types of parallelism" aria-label="Types of parallelism" tabindex="-1"><div style="zoom:0.92;" class="slide-inner">
+<section class="slide " data-title="Types of parallelism" aria-label="Types of parallelism" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Multicore programming</p><h2>Types of parallelism</h2><ul><li>Types of parallelism<ul><li><b>Data parallelism</b> – distributes subsets of the same data across multiple cores, same operation on each</li><li><b>Task parallelism</b> – distributing threads across cores, each thread performing unique operation</li></ul></li></ul><figure class="fig" data-fig="data-task"><figcaption>Data and task parallelism.</figcaption></figure>
 
 <div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/gpu.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">GPU</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/compute-units.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">GPU compute units</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/sm-scheduler.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">GPU warp scheduler</span></a></div>
@@ -90,7 +90,7 @@
 <section class="slide " data-title="Play: Speedup Sniper" aria-label="Play: Speedup Sniper" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Speedup Sniper</h2><div data-demo="g-amdahl"></div>
 </div></section>
-<section class="slide " data-title="Amdahl’s law" aria-label="Amdahl’s law" tabindex="-1"><div style="zoom:0.92;" class="slide-inner">
+<section class="slide " data-title="Amdahl’s law" aria-label="Amdahl’s law" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Multicore programming</p><h2>Amdahl’s law</h2><div class="cols "><div><ul><li>Identifies performance gains from adding additional cores to an application that has both serial and parallel components</li><li><i>S</i> is serial portion</li><li><i>N</i> processing cores</li></ul><div class="formula">speedup ≤ 1 / ( S + (1 − S) / N )</div><ul><li>That is, if application is 75% parallel / 25% serial, moving from 1 to 2 cores results in speedup of 1.6 times</li><li>As <i>N</i> approaches infinity, speedup approaches 1 / <i>S</i></li></ul><div class="callout">Serial portion of an application has disproportionate effect on performance gained by adding additional cores.</div></div><div><div data-demo="amdahl"></div></div></div>
 </div></section>
 <section class="slide " data-title="User threads and kernel threads" aria-label="User threads and kernel threads" tabindex="-1"><div class="slide-inner">
@@ -120,7 +120,7 @@
 <section class="slide " data-title="Two-level model" aria-label="Two-level model" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Multithreading models</p><h2>Two-level model</h2><ul><li>Similar to M:M, except that it allows a user thread to be <b>bound</b> to kernel thread</li></ul><figure class="fig" data-fig="two-level-model"><figcaption>Two-level model.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Compare the models" aria-label="Compare the models" tabindex="-1"><div style="zoom:0.88;" class="slide-inner">
+<section class="slide " data-title="Compare the models" aria-label="Compare the models" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Interactive</p><h2>Compare the models</h2><div data-demo="thread-models"></div>
 </div></section>
 <section class="slide " data-title="Thread libraries" aria-label="Thread libraries" tabindex="-1"><div class="slide-inner">
@@ -292,7 +292,7 @@ void *worker(void *arg)
     return NULL;
 }</pre><div class="callout">In Java the same idea is the <code>ThreadLocal&lt;T&gt;</code> class; in C11 it is the <code>_Thread_local</code> keyword.</div></div></div>
 </div></section>
-<section class="slide " data-title="Scheduler activations" aria-label="Scheduler activations" tabindex="-1"><div style="zoom:0.96;" class="slide-inner">
+<section class="slide " data-title="Scheduler activations" aria-label="Scheduler activations" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Threading issues</p><h2>Scheduler activations</h2><ul><li>Both M:M and two-level models require communication to maintain the appropriate number of kernel threads allocated to the application</li><li>Typically use an intermediate data structure between user and kernel threads – <b>lightweight process (LWP)</b><ul><li>Appears to be a virtual processor on which process can schedule user thread to run</li><li>Each LWP attached to kernel thread</li><li>How many LWPs to create?</li></ul></li><li>Scheduler activations provide <b>upcalls</b> – a communication mechanism from the kernel to the <b>upcall handler</b> in the thread library</li><li>This communication allows an application to maintain the correct number kernel threads</li></ul><div class="flow"><span>user thread</span><i>→</i><span>LWP</span><i>→</i><span>kernel thread</span></div><div class="callout">Example: a user thread is about to block on I/O. The kernel makes an upcall to say so and gives the application a new LWP, so the thread library can run another user thread on it instead of losing the processor.</div>
 </div></section>
 <section class="slide " data-title="Operating system examples" aria-label="Operating system examples" tabindex="-1"><div class="slide-inner">
@@ -301,7 +301,7 @@ void *worker(void *arg)
 <section class="slide " data-title="Windows threads" aria-label="Windows threads" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Operating system examples</p><h2>Windows threads</h2><ul><li>Windows API – primary API for Windows applications</li><li>Implements the one-to-one mapping, kernel-level</li><li>Each thread contains<ul><li>A thread id</li><li>Register set representing state of processor</li><li>Separate user and kernel stacks for when thread runs in user mode or kernel mode</li><li>Private data storage area used by run-time libraries and dynamic link libraries (DLLs)</li></ul></li><li>The register set, stacks, and private storage area are known as the <b>context</b> of the thread</li><li>The primary data structures of a thread include:<ul><li>ETHREAD (executive thread block) – includes pointer to process to which thread belongs and to KTHREAD, in kernel space</li><li>KTHREAD (kernel thread block) – scheduling and synchronization info, kernel-mode stack, pointer to TEB, in kernel space</li><li>TEB (thread environment block) – thread id, user-mode stack, thread-local storage, in user space</li></ul></li></ul>
 </div></section>
-<section class="slide " data-title="Windows threads (cont.)" aria-label="Windows threads (cont.)" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="Windows threads (cont.)" aria-label="Windows threads (cont.)" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Operating system examples</p><h2>Windows threads (cont.)</h2><figure class="fig" data-fig="win-thread-ds"><figcaption>Windows threads data structures.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="Linux threads" aria-label="Linux threads" tabindex="-1"><div class="slide-inner">

@@ -76,7 +76,7 @@
 <section class="slide " data-title="Operating system services (cont.)" aria-label="Operating system services (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Operating system services</p><h2>Operating system services (cont.)</h2><p>Another set of OS functions exists for ensuring the efficient operation of the system itself via resource sharing:</p><ul><li><b>Resource allocation</b> – when multiple users or multiple jobs are running concurrently, resources must be allocated to each of them<ul><li>Many types of resources – CPU cycles, main memory, file storage, I/O devices</li></ul></li><li><b>Logging</b> – to keep track of which users use how much and what kinds of computer resources</li><li><b>Protection and security</b> – the owners of information stored in a multiuser or networked computer system may want to control use of that information, concurrent processes should not interfere with each other<ul><li><b>Protection</b> involves ensuring that all access to system resources is controlled</li><li><b>Security</b> of the system from outsiders requires user authentication, extends to defending external I/O devices from invalid access attempts</li></ul></li></ul>
 </div></section>
-<section class="slide " data-title="A view of operating system services" aria-label="A view of operating system services" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="A view of operating system services" aria-label="A view of operating system services" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Operating system services</p><h2>A view of operating system services</h2><figure class="fig" data-fig="os-services"><figcaption>User programs reach the services through the user interfaces and the system calls.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="Command line interpreter" aria-label="Command line interpreter" tabindex="-1"><div class="slide-inner">
@@ -130,25 +130,25 @@ int main(void)
 }</pre><div class="co-h"><span>Output</span></div><div class="console runnable" data-cmd="./copy        # copies notes.txt to copy.txt" data-out="copied 48 bytes"><div class="console-h"><span>Terminal</span><button type="button" class="run-btn">▶ Run</button></div><pre class="console-body">$ ./copy        # copies notes.txt to copy.txt
 copied 48 bytes</pre></div><p class="co-note">Run <code>strace ./copy</code> on Linux to see each call listed with its arguments and return value.</p>
 </div></section>
-<section class="slide " data-title="API – system call – OS relationship" aria-label="API – system call – OS relationship" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="API – system call – OS relationship" aria-label="API – system call – OS relationship" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">System calls</p><h2>API – system call – OS relationship</h2><figure class="fig" data-fig="api-syscall"><figcaption>The system-call interface finds the kernel routine through a table indexed by the system-call number i.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="API – system call – OS relationship (cont.)" aria-label="API – system call – OS relationship (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">System calls</p><h2>API – system call – OS relationship (cont.)</h2><ul><li>The program calls <code>open()</code> in the API (a library function).</li><li>The library puts the system-call number in a register and traps into the kernel.</li><li>The system-call interface looks up entry <b>i</b> in its table and runs the kernel implementation of <code>open()</code>.</li><li>The return status and any values go back to the program.</li></ul>
 </div></section>
-<section class="slide " data-title="The journey of a system call" aria-label="The journey of a system call" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="The journey of a system call" aria-label="The journey of a system call" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Animated</p><h2>The journey of a system call</h2><div data-demo="flow" data-anim="syscall"></div>
 </div></section>
 <section class="slide " data-title="Play: Syscall Rush" aria-label="Play: Syscall Rush" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Syscall Rush</h2><div data-demo="g-syscall"></div>
 </div></section>
-<section class="slide " data-title="Types of system calls" aria-label="Types of system calls" tabindex="-1"><div style="zoom:0.96;" class="slide-inner">
+<section class="slide " data-title="Types of system calls" aria-label="Types of system calls" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Types of system calls</p><h2>Types of system calls</h2><div class="cols "><div><h3>Process control</h3><ul><li>create process, terminate process</li><li>end, abort</li><li>load, execute</li><li>get process attributes, set process attributes</li><li>wait for time</li><li>wait event, signal event</li><li>allocate and free memory</li><li>Dump memory if error</li><li><b>Debugger</b> for determining <b>bugs</b>, <b>single step</b> execution</li><li><b>Locks</b> for managing access to shared data between processes</li></ul></div><div><h3>File management</h3><ul><li>create file, delete file</li><li>open, close file</li><li>read, write, reposition</li><li>get and set file attributes</li></ul><h3>Device management</h3><ul><li>request device, release device</li><li>read, write, reposition</li><li>get device attributes, set device attributes</li><li>logically attach or detach devices</li></ul></div></div>
 </div></section>
 <section class="slide " data-title="Types of system calls (cont.)" aria-label="Types of system calls (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Types of system calls</p><h2>Types of system calls (cont.)</h2><div class="cols "><div><h3>Information maintenance</h3><ul><li>get time or date, set time or date</li><li>get system data, set system data</li><li>get and set process, file, or device attributes</li></ul><h3>Protection</h3><ul><li>Control access to resources</li><li>Get and set permissions</li><li>Allow and deny user access</li></ul></div><div><h3>Communications</h3><ul><li>create, delete communication connection</li><li>send, receive messages if <b>message passing model</b> to <b>host name</b> or <b>process name</b><ul><li>From <b>client</b> to <b>server</b></li></ul></li><li><b>Shared-memory model</b> create and gain access to memory regions</li><li>transfer status information</li><li>attach and detach remote devices</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Examples of Windows and Unix system calls" aria-label="Examples of Windows and Unix system calls" tabindex="-1"><div style="zoom:0.91;" class="slide-inner">
+<section class="slide " data-title="Examples of Windows and Unix system calls" aria-label="Examples of Windows and Unix system calls" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Types of system calls</p><h2>Examples of Windows and Unix system calls</h2><div class="scrollx"><table class="doc"><thead><tr><th>Type</th><th>Windows</th><th>Unix</th></tr></thead><tbody><tr><td>Process control</td><td>CreateProcess()<br>ExitProcess()<br>WaitForSingleObject()</td><td>fork()<br>exit()<br>wait()</td></tr><tr><td>File management</td><td>CreateFile()<br>ReadFile()<br>WriteFile()<br>CloseHandle()</td><td>open()<br>read()<br>write()<br>close()</td></tr><tr><td>Device management</td><td>SetConsoleMode()<br>ReadConsole()<br>WriteConsole()</td><td>ioctl()<br>read()<br>write()</td></tr><tr><td>Information maintenance</td><td>GetCurrentProcessID()<br>SetTimer()<br>Sleep()</td><td>getpid()<br>alarm()<br>sleep()</td></tr><tr><td>Communications</td><td>CreatePipe()<br>CreateFileMapping()<br>MapViewOfFile()</td><td>pipe()<br>shm_open()<br>mmap()</td></tr><tr><td>Protection</td><td>SetFileSecurity()<br>InitializeSecurityDescriptor()<br>SetSecurityDescriptorGroup()</td><td>chmod()<br>umask()<br>chown()</td></tr></tbody></table></div>
 </div></section>
 <section class="slide " data-title="Classify the calls" aria-label="Classify the calls" tabindex="-1"><div class="slide-inner">
@@ -209,7 +209,7 @@ Greetings from write</pre></div><p class="co-note">Both lines reach the screen t
 <section class="slide " data-title="Monolithic structure – original UNIX (cont.)" aria-label="Monolithic structure – original UNIX (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Operating system structure</p><h2>Monolithic structure – original UNIX (cont.)</h2><figure class="fig" data-fig="unix-structure"><figcaption>Traditional UNIX system structure: beyond simple but not fully layered.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Linux system structure" aria-label="Linux system structure" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="Linux system structure" aria-label="Linux system structure" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Operating system structure</p><h2>Linux system structure</h2><figure class="fig" data-fig="linux-structure"><figcaption>Monolithic plus modular design.</figcaption></figure>
 </div></section>
 <section class="slide " data-title="Linux system structure (cont.)" aria-label="Linux system structure (cont.)" tabindex="-1"><div class="slide-inner">
@@ -263,7 +263,7 @@ $ sudo make install</pre></div></div></div>
 
 <div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/bios.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">BIOS chip</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/ic-w25q128.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">W25Q128 chip (flash)</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/storage.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Storage</span></a></div>
 </div></section>
-<section class="slide " data-title="System boot, animated" aria-label="System boot, animated" tabindex="-1"><div style="zoom:0.98;" class="slide-inner">
+<section class="slide " data-title="System boot, animated" aria-label="System boot, animated" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Animated</p><h2>System boot, animated</h2><div data-demo="flow" data-anim="boot"></div>
 </div></section>
 <section class="slide " data-title="Operating-system debugging" aria-label="Operating-system debugging" tabindex="-1"><div class="slide-inner">
