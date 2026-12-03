@@ -1265,6 +1265,8 @@ ol.rc-code{margin:0;padding-left:28px;font-size:15px}
 /* Dining Philosophers */
 .dp-table{display:flex;justify-content:center}
 .dp-wrap{position:relative;width:min(470px,80vw);aspect-ratio:1}
+/* the table grows with the screen: on the slide into the free space below it, in full screen to fill the screen */
+.demo.gm:fullscreen .dp-wrap,.gm-host.pseudo .dp-wrap{width:min(80vw,max(380px,calc(100vh - 300px)))}
 .dp-svg{display:block;width:100%;height:100%}
 .dp-tab{fill:var(--sheet-2);stroke:var(--line);stroke-width:2}.dp-bowl{fill:var(--sheet);stroke:var(--line);stroke-width:2}
 .dp-rice{font-size:30px;text-anchor:middle}
@@ -1328,7 +1330,7 @@ ul.gcards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:
 /* every game panel spans the board; centred text stays centred inside slides (slides justify paragraphs) */
 .rush-stage,.js-card,.bv-card,.am-q,.am-pic,.am-out,.bs-queue,.bs-gantt,.rc-goal,.rc-out,.dp-out,.hh-in,.hh-mem,.fk-strip{width:100%;box-sizing:border-box}
 .slide .demo.gm p.rush-q,.slide .demo.gm p.rush-ask,.slide .demo.gm p.rush-intro,.slide .demo.gm .rush-why,.slide .demo.gm>p.small,.slide .demo.gm .gm-win,.slide .demo.gm .rush-menu p,.slide .demo.gm .dp-out p,.slide .demo.gm .rc-out p,.slide .demo.gm .bs-score+p,.slide .demo.gm .am-q p{text-align:center;margin-left:auto;margin-right:auto}
-.slide .dp-wrap{width:min(380px,70vw)}.slide .dp-ph{width:84px;padding:4px}.slide .dp-face{font-size:22px}
+.slide .dp-wrap{width:min(70vw,max(240px,calc(100vh - 530px)))}.slide .dp-ph{width:84px;padding:4px}.slide .dp-face{font-size:22px}
 /* tools from js/demos-more.js (Chapter 7, segmentation, frame allocation, working set, buddy system) */
 .out.prose{font:400 17px/1.55 var(--f-body)}
 .dg .dg-chop{stroke:var(--accent);stroke-width:6;stroke-linecap:round;fill:none}
