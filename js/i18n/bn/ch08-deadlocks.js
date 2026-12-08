@@ -378,7 +378,10 @@ I18N_BN_ADD({
 "being read": "পড়া হচ্ছে",
 "⑤ <b>Reset the page table</b>: entry M now holds the frame number and the valid bit v.": "⑤ <b>Reset the page table</b>: entry M-এ এখন frame নম্বর ও valid bit v আছে।",
 "in memory": "মেমরিতে",
-"⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
+"⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।",
+"<b>P0 (0, 2, 0):</b> ≤ Need (7, 4, 3) ✓ and ≤ Available (2, 3, 0) ✓.": "<b>P0 (0, 2, 0):</b> ≤ Need (7, 4, 3) ✓ এবং ≤ Available (2, 3, 0) ✓।",
+"Pretend: Available = (2, 1, 0), Need<sub>0</sub> = (7, 2, 3).": "ধরে নিই: Available = (2, 1, 0), Need<sub>0</sub> = (7, 2, 3)।",
+"Safety: no process has Need ≤ (2, 1, 0) (P1 needs (0, 2, 0), P3 needs (0, 1, 1)), so the state is <b>unsafe</b> → P0 must wait and the old state is restored.": "Safety: কোনো process-এর Need ≤ (2, 1, 0) নয় (P1-এর দরকার (0, 2, 0), P3-এর দরকার (0, 1, 1)), তাই state <b>unsafe</b> → P0-কে অপেক্ষা করতে হবে এবং পুরনো state ফিরিয়ে আনা হয়।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
