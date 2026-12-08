@@ -459,3 +459,10 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"<b>In short:</b> <code>empty</code> counts free slots, <code>full</code> counts filled slots, and <code>mutex</code> lets only one process touch the buffer at a time.": "<b>সংক্ষেপে:</b> <code>empty</code> ফাঁকা slot গোনে, <code>full</code> ভরা slot গোনে, আর <code>mutex</code> একবারে কেবল একটি process-কে buffer ছুঁতে দেয়।",
+"<b>In short:</b> many readers may read together, but a writer needs the data all to itself.": "<b>সংক্ষেপে:</b> অনেক reader একসাথে পড়তে পারে, কিন্তু writer-এর data পুরোপুরি একা দরকার।",
+"In depth": "আরও গভীরে"
+});

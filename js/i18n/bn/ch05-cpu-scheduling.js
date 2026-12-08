@@ -446,3 +446,9 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In cases 1 and 4 the running process gives up the CPU by itself; in cases 2 and 3 the OS may <b>take</b> it away.": "অবস্থা ১ ও ৪-এ চলমান process নিজেই CPU ছেড়ে দেয়; অবস্থা ২ ও ৩-এ OS চাইলে CPU <b>কেড়ে নিতে</b> পারে।",
+"In depth": "আরও গভীরে"
+});

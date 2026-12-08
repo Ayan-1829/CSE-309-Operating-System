@@ -458,3 +458,10 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"<b>In short:</b> a system call is how a program asks the OS to do something it may not do itself — open a file, start a program, send data over the network.": "<b>সংক্ষেপে:</b> System call হলো program-এর OS-কে অনুরোধ করার উপায়, যে কাজ সে নিজে করতে পারে না — file খোলা, program চালু করা, network-এ data পাঠানো।",
+"<b>In short:</b> keep the kernel tiny and run drivers and file systems as ordinary programs. It is safer, but slower, because the parts talk by sending messages.": "<b>সংক্ষেপে:</b> Kernel-কে ছোট রাখা হয়, আর driver ও file system সাধারণ program হিসেবে চলে। এটি বেশি নিরাপদ, কিন্তু ধীর, কারণ অংশগুলো message পাঠিয়ে কথা বলে।",
+"In depth": "আরও গভীরে"
+});

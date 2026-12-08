@@ -492,3 +492,11 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"A process ends by calling <code>exit()</code>; its parent collects the exit status with <code>wait()</code>.": "একটি process <code>exit()</code> call করে শেষ হয়; তার parent <code>wait()</code> দিয়ে exit status নেয়।",
+"The OS then frees its memory, open files and other resources.": "এরপর OS তার memory, খোলা file এবং অন্যান্য resource মুক্ত করে দেয়।",
+"A parent can also stop a child early (for example with <code>kill</code>).": "Parent চাইলে child-কে আগেই থামাতে পারে (যেমন <code>kill</code> দিয়ে)।",
+"In depth": "আরও গভীরে"
+});

@@ -332,3 +332,12 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"<b>Mutual exclusion</b> – only one process is inside the critical section at a time.": "<b>Mutual exclusion</b> – একসাথে কেবল একটি process critical section-এর ভেতরে থাকতে পারে।",
+"<b>Progress</b> – if nobody is inside, a process that wants to enter must not be kept out forever.": "<b>Progress</b> – ভেতরে কেউ না থাকলে, যে process ঢুকতে চায় তাকে অনির্দিষ্টকাল বাইরে রাখা যাবে না।",
+"<b>Bounded waiting</b> – nobody waits for ever: others may go first only a limited number of times.": "<b>Bounded waiting</b> – কেউ চিরকাল অপেক্ষা করবে না: অন্যরা আগে ঢুকতে পারবে শুধু সীমিত কয়েকবার।",
+"Think of a semaphore as a counter of free resources: <code>wait()</code> takes one (and waits if none is left), <code>signal()</code> gives one back.": "Semaphore-কে ফাঁকা resource গোনার একটি counter হিসেবে ভাবো: <code>wait()</code> একটি নেয় (না থাকলে অপেক্ষা করে), <code>signal()</code> একটি ফেরত দেয়।",
+"In depth": "আরও গভীরে"
+});

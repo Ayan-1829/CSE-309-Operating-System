@@ -357,3 +357,9 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"<b>Concurrency</b> = several tasks make progress by taking turns. <b>Parallelism</b> = several tasks run at the very same moment on different cores.": "<b>Concurrency</b> = কয়েকটি task পালা করে এগোয়। <b>Parallelism</b> = কয়েকটি task একই মুহূর্তে আলাদা core-এ চলে।",
+"In depth": "আরও গভীরে"
+});

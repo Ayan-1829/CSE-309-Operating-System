@@ -441,3 +441,16 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"The CPU has two modes: <b>user mode</b> for your programs and <b>kernel mode</b> for the OS.": "CPU-র দুটি mode আছে: তোমার program-এর জন্য <b>user mode</b>, আর OS-এর জন্য <b>kernel mode</b>।",
+"A <b>mode bit</b> in the hardware tells which mode is running.": "Hardware-এর একটি <b>mode bit</b> বলে দেয় এখন কোন mode চলছে।",
+"Risky (<b>privileged</b>) instructions only work in kernel mode.": "ঝুঁকিপূর্ণ (<b>privileged</b>) instruction শুধু kernel mode-এ চলে।",
+"A <b>system call</b> switches to kernel mode; returning switches back to user mode.": "<b>System call</b> kernel mode-এ নিয়ে যায়; কাজ শেষে আবার user mode-এ ফেরে।",
+"Before a program gets the CPU, the OS starts a <b>timer</b>.": "কোনো program CPU পাওয়ার আগে OS একটি <b>timer</b> চালু করে।",
+"When the time is up, the timer sends an <b>interrupt</b> and the OS takes the CPU back.": "সময় শেষ হলে timer একটি <b>interrupt</b> পাঠায় এবং OS আবার CPU নিয়ে নেয়।",
+"The OS shows every disk, SSD or USB stick the same way: as <b>files</b> inside <b>directories</b> (folders).": "OS প্রতিটি disk, SSD বা USB stick একইভাবে দেখায়: <b>directory</b> (folder)-এর ভেতরে <b>file</b> হিসেবে।",
+"It creates, deletes and protects files, and decides who may open them.": "এটি file তৈরি করে, মুছে ফেলে, সুরক্ষা দেয় এবং ঠিক করে কে খুলতে পারবে।",
+"In depth": "আরও গভীরে"
+});

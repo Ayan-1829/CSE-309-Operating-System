@@ -380,3 +380,13 @@ I18N_BN_ADD({
 "in memory": "মেমরিতে",
 "⑥ <b>Restart the instruction</b>. This time the reference succeeds, as if the page had always been there.": "⑥ <b>Restart the instruction</b>। এবার reference সফল হয়, যেন page-টি সবসময়ই সেখানে ছিল।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"Break <b>any one</b> of the four conditions and deadlock cannot happen:": "চারটি শর্তের <b>যেকোনো একটি</b> ভাঙলেই deadlock হতে পারে না:",
+"share a resource when it can be shared (read-only files);": "যে resource ভাগ করা যায় তা ভাগ করো (read-only file);",
+"ask for everything at once, before starting;": "শুরু করার আগেই সবকিছু একসাথে চেয়ে নাও;",
+"let the OS take resources back (preemption);": "OS-কে resource ফেরত নিতে দাও (preemption);",
+"always request resources in the same fixed order — the one used most in practice.": "সবসময় একই নির্দিষ্ট ক্রমে resource চাও — বাস্তবে এটিই সবচেয়ে বেশি ব্যবহৃত হয়।",
+"In depth": "আরও গভীরে"
+});
