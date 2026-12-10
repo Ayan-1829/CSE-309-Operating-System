@@ -66,7 +66,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Ten processes are ready and one core is free. Your music, a huge download and a virus scan all shout “Me next!” Whoever decides had better be fair — and fast.</p><p>That decision is <b>CPU scheduling</b>. It decides whether your music stutters, whether a long job ever finishes and how long everyone waits in the queue.</p><p>This chapter compares the classic algorithms on the same workloads, with Gantt charts you can rebuild and change.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Outline" aria-label="Outline" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 5 · Lectures 15–18</p><h2>Outline</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Basic concepts</a></li><li><a href="#n=10">Scheduling criteria</a></li><li><a href="#n=13">Scheduling algorithms</a></li><li><a href="#n=36">Thread scheduling</a></li><li><a href="#n=38">Multiple-processor scheduling</a></li><li><a href="#n=44">Operating system examples</a></li><li><a href="#n=47">Algorithm evaluation</a></li></ol>
+<p class="kicker">Chapter 5 · Lectures 15–18</p><h2>Outline</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Basic concepts</a></li><li><a href="#n=10">Scheduling criteria</a></li><li><a href="#n=13">Scheduling algorithms</a></li><li><a href="#n=35">Thread scheduling</a></li><li><a href="#n=37">Multiple-processor scheduling</a></li><li><a href="#n=43">Operating system examples</a></li><li><a href="#n=46">Algorithm evaluation</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="Basic concepts" aria-label="Basic concepts" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Basic concepts</p><h2>Basic concepts</h2><ul><li>Maximum CPU utilization obtained with multiprogramming</li><li><b>CPU–I/O burst cycle</b> – process execution consists of a <b>cycle</b> of CPU execution and I/O wait</li><li><b>CPU burst</b> followed by <b>I/O burst</b></li><li>CPU burst distribution is of main concern</li></ul>
@@ -167,10 +167,9 @@ Average waiting time = 17.00</pre></div><p class="co-note">Each process waits fo
 </div></section>
 <section data-lv="1" class="slide " data-title="Multilevel queue" aria-label="Multilevel queue" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Multilevel queue</p><h2>Multilevel queue</h2><ul><li>With priority scheduling, have separate queues for each priority.</li><li>Schedule the process in the highest-priority queue!</li></ul>
+<figure class="fig" data-fig="mlq"><figcaption>Separate queues for each priority.</figcaption></figure>
 </div></section>
-<section data-lv="1" class="slide " data-title="Multilevel queue (cont.)" aria-label="Multilevel queue (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Multilevel queue</p><h2>Multilevel queue (cont.)</h2><figure class="fig" data-fig="mlq"><figcaption>Separate queues for each priority.</figcaption></figure>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Multilevel queue (cont.)" aria-label="Multilevel queue (cont.)" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Multilevel queue</p><h2>Multilevel queue (cont.)</h2><p>Prioritization based upon process type:</p><figure class="fig" data-fig="mlq-type"><figcaption>Multilevel queue scheduling.</figcaption></figure>
 </div></section>
